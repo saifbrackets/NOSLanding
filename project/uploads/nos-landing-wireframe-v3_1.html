@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOS — Facility Lifecycle Platform · Wireframe v3 (Carbon DS)</title>
+
+<!-- IBM Plex fonts — Carbon's typeface -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+<!-- Carbon Design System v10 -->
+<link rel="stylesheet" href="https://unpkg.com/carbon-components@10.58.3/css/carbon-components.min.css">
+
+<style>
+/* ═══════════════════════════════════════════════════════
+   BRAND THEME: NOS navy layered on Carbon g100
+   ═══════════════════════════════════════════════════════ */
+
+/* Force IBM Plex globally */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0;
+  font-family: "IBM Plex Sans", sans-serif; }
+html, body { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+/* ── Carbon token overrides → NOS deep-navy palette ── */
+:root {
+  --cds-background:              #0B0F17;
+  --cds-layer-01:                #111927;
+  --cds-layer-02:                #172134;
+  --cds-layer-03:                #1C2A40;
+  --cds-layer-hover-01:          #182035;
+  --cds-layer-hover-02:          #1F2D44;
+  --cds-layer-active-01:         #243352;
+  --cds-layer-selected-01:       #1D2D42;
+  --cds-layer-selected-hover-01: #243352;
+  --cds-border-subtle-00:        #1D2D42;
+  --cds-border-subtle-01:        #1D2D42;
+  --cds-border-subtle-02:        #1D2D42;
+  --cds-border-strong-01:        #2E4360;
+  --cds-border-interactive:      #3872E0;
+  --cds-border-disabled:         #162030;
+  --cds-text-primary:            #DCE7F7;
+  --cds-text-secondary:          #5E7A9D;
+  --cds-text-placeholder:        #2E4360;
+  --cds-text-helper:             #5E7A9D;
+  --cds-text-error:              #DC4B4B;
+  --cds-text-inverse:            #0B0F17;
+  --cds-text-disabled:           #2E4360;
+  --cds-text-on-color:           #ffffff;
+  --cds-focus:                   #3872E0;
+  --cds-interactive:             #3872E0;
+  --cds-link-primary:            #6098F2;
+  --cds-link-primary-hover:      #3872E0;
+  --cds-button-primary:          #3872E0;
+  --cds-button-primary-hover:    #2f63cc;
+  --cds-button-primary-active:   #2452a8;
+  --cds-button-secondary:        #1D2D42;
+  --cds-button-ghost-hover:      #172134;
+  --cds-button-disabled:         #1D2D42;
+  --cds-icon-primary:            #DCE7F7;
+  --cds-icon-secondary:          #5E7A9D;
+  --cds-icon-on-color:           #ffffff;
+  --cds-icon-inverse:            #0B0F17;
+  --cds-support-success:         #19BA82;
+  --cds-support-warning:         #E8A020;
+  --cds-support-error:           #DC4B4B;
+  --cds-support-info:            #3872E0;
+  /* Tag palette */
+  --cds-tag-background-blue:     rgba(56,114,224,.13);
+  --cds-tag-color-blue:          #6098F2;
+  --cds-tag-background-green:    rgba(25,186,130,.13);
+  --cds-tag-color-green:         #19BA82;
+  --cds-tag-background-red:      rgba(220,75,75,.13);
+  --cds-tag-color-red:           #DC4B4B;
+  --cds-tag-background-purple:   rgba(124,92,224,.13);
+  --cds-tag-color-purple:        #9B7FF0;
+  --cds-tag-background-warm-gray:rgba(232,160,32,.13);
+  --cds-tag-color-warm-gray:     #E8A020;
+  --cds-tag-background-gray:     rgba(94,122,157,.12);
+  --cds-tag-color-gray:          #5E7A9D;
+  --cds-tag-background-cyan:     rgba(56,114,224,.13);
+  --cds-tag-color-cyan:          #6098F2;
+  --cds-tag-background-teal:     rgba(25,186,130,.13);
+  --cds-tag-color-teal:          #19BA82;
+  /* NOS helpers */
+  --n-bg:     #0B0F17;
+  --n-card:   #111927;
+  --n-elev:   #172134;
+  --n-border: #1D2D42;
+  --n-dim:    #2E4360;
+  --n-tx:     #DCE7F7;
+  --n-muted:  #5E7A9D;
+  --n-blue:   #3872E0; --n-blue-lt: #6098F2;  --n-blue-dim:   rgba(56,114,224,.12);
+  --n-green:  #19BA82;                         --n-green-dim:  rgba(25,186,130,.12);
+  --n-amber:  #E8A020;                         --n-amber-dim:  rgba(232,160,32,.12);
+  --n-red:    #DC4B4B;                         --n-red-dim:    rgba(220,75,75,.12);
+  --n-purple: #7C5CE0;                         --n-purple-dim: rgba(124,92,224,.12);
+  --mono: "IBM Plex Mono", monospace;
+  --r: 6px; --rl: 10px; --rxl: 14px;
+}
+
+body.bx--body { background-color: var(--n-bg) !important; color: var(--n-tx) !important; }
+
+/* ── Carbon Header → NOS nav ── */
+.bx--header {
+  background-color: rgba(11,15,23,.92) !important;
+  border-bottom: 1px solid var(--n-border) !important;
+  backdrop-filter: blur(14px);
+}
+.bx--header__name, .bx--header__name:hover { color: var(--n-tx) !important; }
+.bx--header__name--prefix { color: var(--n-tx) !important; }
+.bx--header__menu-item { color: var(--n-muted) !important; font-size: 13px !important; }
+.bx--header__menu-item:hover { background: var(--n-elev) !important; color: var(--n-tx) !important; }
+.bx--header__nav { border-left: none !important; }
+.bx--header::after { background: transparent !important; }
+
+/* ── Carbon Grid → 1080px centred ── */
+.bx--grid { max-width: 1080px !important; margin: 0 auto !important;
+            padding-left: 40px !important; padding-right: 40px !important; }
+.bx--content { background: var(--n-bg) !important; padding-top: 0 !important; margin-top: 0 !important; }
+
+/* ── Carbon Buttons ── */
+.bx--btn--primary { background-color: var(--n-blue) !important; border-color: var(--n-blue) !important;
+                    color: #fff !important; font-size: 13px !important; }
+.bx--btn--primary:hover { background-color: #2f63cc !important; border-color: #2f63cc !important; }
+.bx--btn--primary:focus { box-shadow: 0 0 0 2px var(--n-blue) inset !important; }
+.bx--btn--ghost { color: var(--n-muted) !important; border: 1px solid var(--n-border) !important;
+                  background: transparent !important; font-size: 13px !important; }
+.bx--btn--ghost:hover { background: var(--n-elev) !important; color: var(--n-tx) !important;
+                        border-color: var(--n-blue) !important; }
+.bx--btn--sm { min-height: 32px !important; padding: 6px 14px !important; }
+
+/* ── Carbon Tags ── */
+.bx--tag { border-radius: 4px !important; font-family: var(--mono) !important;
+           font-size: 10px !important; font-weight: 600 !important;
+           letter-spacing: .03em !important; height: auto !important;
+           padding: 3px 8px !important; min-height: unset !important; line-height: 1.4 !important; }
+.bx--tag--blue      { background: var(--n-blue-dim)   !important; color: var(--n-blue-lt) !important; }
+.bx--tag--green     { background: var(--n-green-dim)  !important; color: var(--n-green)   !important; }
+.bx--tag--red       { background: var(--n-red-dim)    !important; color: var(--n-red)     !important; }
+.bx--tag--magenta   { background: var(--n-red-dim)    !important; color: var(--n-red)     !important; }
+.bx--tag--purple    { background: var(--n-purple-dim) !important; color: #9B7FF0          !important; }
+.bx--tag--warm-gray { background: var(--n-amber-dim)  !important; color: var(--n-amber)   !important; }
+.bx--tag--gray      { background: rgba(94,122,157,.12) !important; color: var(--n-muted)  !important; }
+.bx--tag--cyan      { background: var(--n-blue-dim)   !important; color: var(--n-blue-lt) !important; }
+.bx--tag--teal      { background: var(--n-green-dim)  !important; color: var(--n-green)   !important; }
+
+/* ── Carbon Tile ── */
+.bx--tile { background-color: var(--n-card) !important; border: 1px solid var(--n-border) !important;
+            border-radius: var(--rl) !important; padding: 24px !important; }
+.bx--tile--light { background-color: var(--n-elev) !important; }
+
+/* ── Carbon Structured List ── */
+.bx--structured-list { background: transparent !important; border: 1px solid var(--n-border) !important;
+                        border-radius: var(--rl) !important; overflow: hidden !important; margin: 0 !important; }
+.bx--structured-list-thead .bx--structured-list-row,
+.bx--structured-list-row--header-row {
+  background: var(--n-elev) !important; border-bottom: 1px solid var(--n-border) !important; }
+.bx--structured-list-th { font-family: var(--mono) !important; font-size: 10px !important;
+  font-weight: 600 !important; letter-spacing: .08em !important; text-transform: uppercase !important;
+  color: var(--n-muted) !important; padding: 12px 20px !important; }
+.bx--structured-list-tbody .bx--structured-list-row {
+  background: var(--n-card) !important; border-bottom: 1px solid #162030 !important; }
+.bx--structured-list-tbody .bx--structured-list-row:last-child { border-bottom: none !important; }
+.bx--structured-list-td { font-size: 13px !important; color: var(--n-muted) !important;
+  padding: 14px 20px !important; border-right: 1px solid var(--n-border) !important;
+  vertical-align: top !important; width: 44% !important; }
+.bx--structured-list-td:last-child { color: var(--n-tx) !important; font-weight: 500 !important;
+  border-right: none !important; width: auto !important; }
+
+/* ═══════════════════════════════════════════════════════
+   NOS CUSTOM COMPONENTS (not in Carbon)
+   ═══════════════════════════════════════════════════════ */
+
+.n-wrap { max-width: 1080px; margin: 0 auto; padding: 0 40px; }
+.n-sec  { padding: 80px 0; border-top: 1px solid var(--n-border); }
+.n-sec-bg { background: var(--n-card); }
+
+.n-label {
+  font-family: var(--mono); font-size: 10px; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--n-dim);
+  padding-bottom: 10px; border-bottom: 1px solid var(--n-border); margin-bottom: 40px;
+}
+.n-h1 { font-size: 42px; font-weight: 700; letter-spacing: -.03em;
+        line-height: 1.08; color: var(--n-tx); margin-bottom: 16px; }
+.n-h1 em { font-style: normal; color: var(--n-muted); }
+.n-h2 { font-size: 28px; font-weight: 700; letter-spacing: -.02em;
+        line-height: 1.2; color: var(--n-tx); margin-bottom: 10px; }
+.n-sub { font-size: 14px; color: var(--n-muted); line-height: 1.65; max-width: 480px; }
+.n-top { display: flex; align-items: flex-start; justify-content: space-between;
+         gap: 40px; margin-bottom: 36px; }
+.n-eyebrow { display: inline-flex; align-items: center; gap: 7px; font-family: var(--mono);
+             font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+             color: var(--n-blue-lt); margin-bottom: 16px; }
+.n-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--n-blue); }
+
+/* Stage pills */
+.n-pill { font-family: var(--mono); font-size: 9px; font-weight: 700;
+          letter-spacing: .1em; text-transform: uppercase; padding: 4px 8px; border-radius: 4px; }
+.n-pl { background: var(--n-blue-dim);   color: var(--n-blue);   }
+.n-pp { background: var(--n-amber-dim);  color: var(--n-amber);  }
+.n-ps { background: var(--n-purple-dim); color: var(--n-purple); }
+.n-pa { background: var(--n-green-dim);  color: var(--n-green);  }
+
+/* Grid helpers */
+.n-grid4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px;
+            background: var(--n-border); border: 1px solid var(--n-border);
+            border-radius: var(--rl); overflow: hidden; }
+.n-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.n-grid3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+.n-grid5 { display: grid; grid-template-columns: repeat(5,1fr); gap: 1px;
+            background: var(--n-border); border: 1px solid var(--n-border);
+            border-radius: var(--rl); overflow: hidden; }
+/* grid cells that share border background */
+.n-grid4 > *, .n-grid5 > * { background: var(--n-card); }
+
+/* Lifecycle strip */
+.n-lc-strip { display: inline-flex; align-items: stretch; background: var(--n-card);
+              border: 1px solid var(--n-border); border-radius: var(--rl); overflow: hidden; }
+.n-lcs { display: flex; align-items: center; gap: 9px; padding: 12px 22px;
+         border-right: 1px solid var(--n-border); }
+.n-lcs:last-child { border-right: none; }
+.n-lcs-num  { font-family: var(--mono); font-size: 9px; font-weight: 600; color: var(--n-dim); }
+.n-lcs-name { font-family: var(--mono); font-size: 11px; font-weight: 700;
+              letter-spacing: .07em; text-transform: uppercase; }
+.n-lc-arr { font-size: 11px; color: var(--n-dim); padding: 12px 6px;
+            display: flex; align-items: center; border-right: 1px solid var(--n-border); }
+.n-lc-arr:last-child { border-right: none; }
+
+/* Cards */
+.n-card { background: var(--n-card); border: 1px solid var(--n-border); border-radius: var(--rl); }
+.n-card-elev { background: var(--n-elev); border: 1px solid var(--n-border); border-radius: var(--rl); }
+/* Media card: no padding, media flushes to top */
+.n-media-card { background: var(--n-card); border: 1px solid var(--n-border);
+                border-radius: var(--rl); overflow: hidden; }
+.n-card-body { padding: 22px; }
+
+/* Role card */
+.n-role-hdr { display: flex; align-items: center; gap: 11px; margin-bottom: 18px;
+              padding-bottom: 18px; border-bottom: 1px solid var(--n-border); }
+.n-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--n-elev);
+            border: 1px solid var(--n-border); display: flex; align-items: center;
+            justify-content: center; font-family: var(--mono); font-size: 11px;
+            font-weight: 700; color: var(--n-muted); flex-shrink: 0; }
+.n-rtitle { font-size: 13px; font-weight: 700; line-height: 1.3; margin-bottom: 2px; color: var(--n-tx); }
+.n-rorg   { font-family: var(--mono); font-size: 10px; color: var(--n-muted); }
+.n-rpain  { font-size: 13px; color: var(--n-muted); line-height: 1.65; margin-bottom: 16px; }
+.n-rwin   { font-size: 13px; line-height: 1.65; padding: 12px 14px; background: var(--n-elev);
+            border-radius: var(--r); border-left: 2px solid var(--n-blue); color: var(--n-tx); }
+
+/* Capability list */
+.n-caps { list-style: none; border-top: 1px solid var(--n-border); padding-top: 14px;
+          display: flex; flex-direction: column; gap: 6px; }
+.n-caps li { font-size: 11px; color: var(--n-muted); display: flex;
+             align-items: flex-start; gap: 7px; line-height: 1.5; }
+.n-caps li::before { content: "—"; color: var(--n-dim); flex-shrink: 0; }
+
+/* Building callout */
+.n-callout { display: flex; align-items: flex-start; gap: 14px; padding: 16px 20px;
+             background: var(--n-elev); border: 1px solid var(--n-border);
+             border-radius: var(--r); margin-bottom: 28px; }
+.n-callout p { font-size: 13px; color: var(--n-muted); line-height: 1.65; }
+.n-callout strong { color: var(--n-tx); font-weight: 600; }
+
+/* Loop CTA */
+.n-loop-cta { margin-top: 20px; padding: 22px 28px; background: var(--n-blue-dim);
+              border: 1px solid rgba(56,114,224,.22); border-radius: var(--rl);
+              display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+
+/* Media placeholder */
+.n-ph { position: relative; display: flex; flex-direction: column; align-items: center;
+        justify-content: center; gap: 8px; text-align: center; overflow: hidden; }
+.n-ph::before { content: ""; position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+  background-size: 28px 28px; pointer-events: none; }
+.n-ph-inner { position: relative; z-index: 1; display: flex; flex-direction: column;
+              align-items: center; gap: 8px; padding: 16px; }
+.n-ph-desc { font-family: var(--mono); font-size: 11px; line-height: 1.55; max-width: 320px; }
+.n-ph-spec { font-family: var(--mono); font-size: 9px; letter-spacing: .06em; opacity: .4; margin-top: 2px; }
+.n-ph-ss  { background: rgba(56,114,224,.03);  border: 1.5px dashed rgba(56,114,224,.3);  border-radius: var(--rl); }
+.n-ph-gif { background: rgba(124,92,224,.03);  border: 1.5px dashed rgba(124,92,224,.3);  border-radius: var(--rl); }
+.n-ph-rec { background: rgba(25,186,130,.03);  border: 1.5px dashed rgba(25,186,130,.3);  border-radius: var(--rl); }
+.n-ph-ss  .n-ph-desc { color: rgba(96,152,242,.6); }
+.n-ph-gif .n-ph-desc { color: rgba(147,127,240,.6); }
+.n-ph-rec .n-ph-desc { color: rgba(25,186,130,.6); }
+.n-ph-ss  .bx--tag { background: rgba(56,114,224,.14) !important; color: #6098F2 !important; }
+.n-ph-gif .bx--tag { background: rgba(124,92,224,.14) !important; color: #9B7FF0 !important; }
+.n-ph-rec .bx--tag { background: rgba(25,186,130,.14) !important; color: #19BA82 !important; }
+.n-ph-hero  { height: 400px; }
+.n-ph-stage { height: 148px; border-radius: 0 !important; }
+.n-ph-ai    { height: 132px; border-radius: 0 !important; }
+.n-ph-seam  { height: 248px; }
+.n-ph-demo  { height: 114px; border-radius: 0 !important; }
+
+/* Pulse dots */
+@keyframes npulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.3;transform:scale(.72)} }
+.n-pulse { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex-shrink: 0;
+           animation: npulse 2.4s ease-in-out infinite; }
+.np-std   { background: var(--n-purple); animation-delay: 0s; }
+.np-audit { background: var(--n-green);  animation-delay: .6s; }
+.np-build { background: var(--n-amber);  animation-delay: 1.2s; }
+.np-plan  { background: var(--n-blue);   animation-delay: 1.8s; }
+
+/* Seam */
+.n-seam-box { background: var(--n-card); border: 1px solid var(--n-border); border-radius: var(--rl); overflow: hidden; }
+.n-seam-hdr { display: flex; align-items: center; justify-content: space-between;
+              padding: 14px 22px; border-bottom: 1px solid var(--n-border); gap: 16px; }
+.n-seam-trigger { padding: 5px 11px; background: var(--n-purple-dim);
+  border: 1px solid rgba(124,92,224,.22); border-radius: var(--r);
+  font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--n-purple); flex-shrink: 0; }
+.n-seam-legend { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+                 padding: 13px 22px; border-bottom: 1px solid var(--n-border); gap: 8px; }
+.n-leg-step { display: flex; align-items: center; gap: 8px; }
+.n-leg-name { font-family: var(--mono); font-size: 9px; font-weight: 700;
+              letter-spacing: .08em; text-transform: uppercase; color: var(--n-dim); }
+.n-loops-header { padding: 14px 22px; border-bottom: 1px solid var(--n-border);
+                  font-family: var(--mono); font-size: 9px; font-weight: 700;
+                  letter-spacing: .1em; text-transform: uppercase; color: var(--n-dim); }
+.n-loops-grid { display: grid; grid-template-columns: 1fr 1fr; }
+.n-loop-cell { padding: 22px; border-right: 1px solid var(--n-border); background: var(--n-card); }
+.n-loop-cell:last-child { border-right: none; }
+.n-loop-lbl  { font-family: var(--mono); font-size: 9px; font-weight: 700;
+               letter-spacing: .1em; text-transform: uppercase; color: var(--n-dim); margin-bottom: 18px; }
+.n-loop-flow { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.n-loop-mid  { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.n-loop-trig { font-family: var(--mono); font-size: 10px; color: var(--n-dim);
+               text-align: center; line-height: 1.45; }
+.n-loop-line { width: 100%; height: 1px; background: var(--n-border); position: relative; }
+.n-loop-line::after { content: "\2192"; position: absolute; right: -5px; top: -9px;
+                       font-size: 12px; color: var(--n-dim); }
+.n-loop-out  { font-size: 12px; color: var(--n-muted); line-height: 1.6;
+               padding-top: 16px; border-top: 1px solid var(--n-border); }
+
+/* AI */
+.n-ai-action { font-size: 14px; font-weight: 700; margin-bottom: 8px; color: var(--n-tx); margin-top: 10px; }
+.n-ai-desc   { font-size: 13px; color: var(--n-muted); line-height: 1.65; margin-bottom: 14px; }
+.n-ai-ret    { background: var(--n-elev); border-radius: var(--r); padding: 11px 13px; }
+.n-ai-rlbl   { font-family: var(--mono); font-size: 9px; font-weight: 700; letter-spacing: .1em;
+               text-transform: uppercase; color: var(--n-dim); margin-bottom: 4px; }
+.n-ai-rtxt   { font-family: var(--mono); font-size: 11px; color: var(--n-muted); line-height: 1.6; }
+
+/* Outcomes */
+.n-out-cell  { padding: 24px 20px; text-align: center; }
+.n-out-val   { font-family: var(--mono); font-size: 30px; font-weight: 700;
+               letter-spacing: -.03em; line-height: 1; margin-bottom: 8px; }
+.n-out-lbl   { font-size: 12px; color: var(--n-muted); line-height: 1.45; }
+.n-out-sub   { font-family: var(--mono); font-size: 10px; color: var(--n-dim); margin-top: 4px; }
+
+/* Signing chain */
+.n-sign-chain { background: var(--n-elev); border: 1px solid var(--n-border); border-radius: var(--rl); overflow: hidden; }
+.n-sign-hdr   { padding: 12px 18px; border-bottom: 1px solid var(--n-border);
+                font-family: var(--mono); font-size: 10px; font-weight: 600;
+                letter-spacing: .07em; text-transform: uppercase; color: var(--n-muted); }
+.n-sign-row   { display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-bottom: 1px solid #162030; }
+.n-sign-row:last-child { border-bottom: none; }
+.n-sign-gate  { font-family: var(--mono); font-size: 10px; font-weight: 600;
+                color: var(--n-dim); width: 118px; flex-shrink: 0; }
+.n-sign-pts   { display: flex; gap: 6px; flex: 1; flex-wrap: wrap; }
+.n-signer     { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px;
+                background: var(--n-bg); border: 1px solid var(--n-border); border-radius: 4px;
+                font-family: var(--mono); font-size: 10px; font-weight: 600; color: var(--n-muted); }
+.n-sdot       { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+
+/* Timeline */
+.n-tl-hdr { padding: 12px 18px; border-bottom: 1px solid var(--n-border);
+            font-family: var(--mono); font-size: 10px; font-weight: 600;
+            letter-spacing: .07em; text-transform: uppercase; color: var(--n-muted); }
+.n-tl-row { display: flex; align-items: flex-start; gap: 14px; padding: 14px 18px; border-bottom: 1px solid #162030; }
+.n-tl-row:last-child { border-bottom: none; }
+.n-tl-wk  { font-family: var(--mono); font-size: 10px; font-weight: 700;
+             color: var(--n-blue); width: 54px; flex-shrink: 0; padding-top: 2px; }
+.n-tl-ms  { font-size: 13px; font-weight: 600; color: var(--n-tx); margin-bottom: 3px; }
+.n-tl-d   { font-family: var(--mono); font-size: 11px; color: var(--n-muted); line-height: 1.5; }
+
+/* Bring items */
+.n-bring { display: flex; align-items: flex-start; gap: 12px; padding: 13px 16px;
+           background: var(--n-card); border: 1px solid var(--n-border); border-radius: var(--r); margin-bottom: 10px; }
+.n-bring-ico { width: 28px; height: 28px; background: var(--n-elev); border: 1px solid var(--n-border);
+               border-radius: var(--r); display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; }
+.n-bring-t { font-size: 13px; font-weight: 600; color: var(--n-tx); margin-bottom: 2px; }
+.n-bring-d { font-family: var(--mono); font-size: 11px; color: var(--n-muted); }
+
+/* Demo */
+.n-demo-hdr  { display: flex; align-items: center; gap: 11px; margin-bottom: 10px; }
+.n-demo-num  { width: 24px; height: 24px; border-radius: 50%; background: var(--n-bg);
+               border: 1px solid var(--n-border); display: flex; align-items: center; justify-content: center;
+               font-family: var(--mono); font-size: 10px; font-weight: 700; color: var(--n-muted); flex-shrink: 0; }
+.n-demo-t    { font-size: 13px; font-weight: 700; flex: 1; line-height: 1.35; color: var(--n-tx); }
+.n-demo-time { font-family: var(--mono); font-size: 9px; font-weight: 600; color: var(--n-dim); flex-shrink: 0; }
+.n-demo-desc { font-size: 12px; color: var(--n-muted); line-height: 1.65; }
+
+/* Problem */
+.n-fail-item { display: flex; align-items: flex-start; gap: 12px; padding: 13px 18px;
+               background: var(--n-red-dim); border: 1px solid rgba(220,75,75,.18);
+               border-radius: var(--r); margin-bottom: 8px; }
+.n-fail-dot  { width: 6px; height: 6px; border-radius: 50%; background: var(--n-red);
+               margin-top: 5px; flex-shrink: 0; }
+.n-fail-txt  { font-size: 13px; color: rgba(220,75,75,.85); line-height: 1.55; }
+.n-seam-bar  { background: rgba(220,75,75,.04); border: 1px solid var(--n-border);
+               border-top: none; border-radius: 0 0 10px 10px; padding: 10px 22px;
+               font-family: var(--mono); font-size: 10px; font-weight: 600;
+               color: var(--n-red); text-align: center; margin-bottom: 28px; }
+.n-tool-s    { font-family: var(--mono); font-size: 9px; font-weight: 700;
+               letter-spacing: .1em; text-transform: uppercase; color: var(--n-dim); margin-bottom: 8px; }
+.n-tool-app  { font-size: 15px; font-weight: 700; color: var(--n-tx); margin-bottom: 4px; }
+.n-tool-sc   { font-size: 12px; color: var(--n-muted); margin-bottom: 16px;
+               padding-bottom: 16px; border-bottom: 1px solid var(--n-border); }
+.n-tool-kn   { font-family: var(--mono); font-size: 11px; color: var(--n-dim); line-height: 1.7; }
+.n-tool-kn strong { color: var(--n-muted); font-weight: 500; }
+
+/* CTA */
+.n-cta-sec { padding: 100px 0; text-align: center; border-top: 1px solid var(--n-border);
+             position: relative; overflow: hidden; }
+.n-cta-sec::before { content: ""; position: absolute; bottom: -80px; left: 50%;
+  transform: translateX(-50%); width: 500px; height: 300px;
+  background: radial-gradient(ellipse, rgba(56,114,224,.06) 0%, transparent 70%); pointer-events: none; }
+.n-cta-hl  { font-size: 38px; font-weight: 700; letter-spacing: -.03em; line-height: 1.1;
+             color: var(--n-tx); margin-bottom: 14px; }
+.n-cta-sub { font-size: 15px; color: var(--n-muted); max-width: 460px; margin: 0 auto 32px; line-height: 1.65; }
+.n-cta-sm  { margin-top: 18px; font-size: 12px; color: var(--n-dim); }
+.n-cta-sm a { color: var(--n-blue-lt); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Footer */
+.n-footer    { border-top: 1px solid var(--n-border); padding: 24px 0; }
+.n-foot-in   { display: flex; align-items: center; justify-content: space-between; }
+.n-foot-br   { font-family: var(--mono); font-size: 11px; color: var(--n-dim); }
+.n-foot-lks  { display: flex; gap: 22px; list-style: none; }
+.n-foot-lks a { font-size: 11px; color: var(--n-dim); }
+
+/* Hero layout */
+#hero { padding: 80px 0 64px; position: relative; overflow: hidden; }
+#hero::before { content: ""; position: absolute; top: -80px; left: 30%; width: 600px; height: 380px;
+  background: radial-gradient(ellipse, rgba(56,114,224,.07) 0%, transparent 68%); pointer-events: none; }
+.n-hero-split { display: grid; grid-template-columns: 55fr 45fr; gap: 48px; align-items: center; margin-bottom: 44px; }
+
+/* Governance layout */
+.n-gov-layout { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: start; }
+.n-gov-p { font-size: 14px; color: var(--n-muted); line-height: 1.7; margin-bottom: 14px; }
+
+/* Live layout */
+.n-live-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .n-wrap { padding: 0 20px; }
+  .bx--grid { padding-left: 20px !important; padding-right: 20px !important; }
+  .bx--header { padding: 0 20px !important; }
+  .n-hero-split, .n-gov-layout, .n-live-layout { grid-template-columns: 1fr; }
+  .n-h1 { font-size: 28px; }
+  .n-grid4, .n-loops-grid { grid-template-columns: 1fr 1fr; }
+  .n-grid3, .n-grid2 { grid-template-columns: 1fr; }
+  .n-grid5 { grid-template-columns: repeat(3,1fr); }
+  .bx--header__nav { display: none !important; }
+}
+</style>
+</head>
+<body class="bx--body">
+
+<!-- ── NAV (Carbon Header) ───────────────────────────── -->
+<header class="bx--header" role="banner" aria-label="NOS">
+  <a class="bx--header__name" href="#">
+    <span class="bx--header__name--prefix" style="font-family:var(--mono);font-size:12px;font-weight:800;
+      background:var(--n-blue);color:#fff;padding:3px 7px;border-radius:5px;margin-right:10px;">N</span>
+    <span style="font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.03em;">Bracketworks NOS</span>
+  </a>
+  <nav class="bx--header__nav" aria-label="NOS navigation">
+    <ul class="bx--header__menu-bar" role="menubar">
+      <li role="none"><a class="bx--header__menu-item" role="menuitem" href="#lifecycle">Lifecycle</a></li>
+      <li role="none"><a class="bx--header__menu-item" role="menuitem" href="#seam">How it connects</a></li>
+      <li role="none"><a class="bx--header__menu-item" role="menuitem" href="#diff">Why NOS</a></li>
+      <li role="none"><a class="bx--header__menu-item" role="menuitem" href="#live">Getting Live</a></li>
+      <li role="none"><a class="bx--header__menu-item" role="menuitem" href="#demo-preview">Demo</a></li>
+    </ul>
+  </nav>
+  <div class="bx--header__global" style="display:flex;align-items:center;gap:12px;padding-right:16px;">
+    <span style="font-family:var(--mono);font-size:11px;color:var(--n-dim);">22-min walkthrough &middot; no prep</span>
+    <button class="bx--btn bx--btn--primary bx--btn--sm">Book a Demo</button>
+  </div>
+</header>
+
+<!-- ── HERO ─────────────────────────────────────────── -->
+<section id="hero" style="margin-top:48px;">
+  <div class="n-wrap">
+    <div class="n-hero-split">
+      <!-- Left: text -->
+      <div>
+        <div class="n-eyebrow"><span class="n-dot"></span>Bracketworks NOS &middot; Facility Lifecycle Platform for OEM Retail Networks</div>
+        <h1 class="n-h1">Right now, the full state of one facility<br>lives across four tools.<br><em>None of them knows the others exist.</em></h1>
+        <p style="font-size:15px;color:var(--n-muted);max-width:420px;line-height:1.65;margin-bottom:28px;">
+          The whole life of every dealer facility &mdash; planned, built, run to a standard, and audited &mdash; on one surface, in one signed audit trail.
+        </p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="bx--btn bx--btn--primary">Book a Demo &middot; 22-min walkthrough</button>
+          <button class="bx--btn bx--btn--ghost">See the Full Lifecycle &darr;</button>
+        </div>
+      </div>
+      <!-- Right: screenshot placeholder -->
+      <div>
+        <div class="n-ph n-ph-ss n-ph-hero">
+          <div class="n-ph-inner">
+            <span class="bx--tag bx--tag--blue">&nbsp;&#128248;&nbsp; SCREENSHOT</span>
+            <div class="n-ph-desc">Executive Dashboard &mdash; pending approvals panel, network KPI strip, role chip showing OEM Regional Director context</div>
+            <div class="n-ph-spec">Browser-framed &middot; 16:10 &middot; 1440&times;900px min &middot; dark theme</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Lifecycle strip -->
+    <div class="n-lc-strip">
+      <div class="n-lcs"><span class="n-lcs-num">01</span><span class="n-lcs-name" style="color:var(--n-blue)">Planning</span></div>
+      <div class="n-lc-arr">&rarr;</div>
+      <div class="n-lcs"><span class="n-lcs-num">02</span><span class="n-lcs-name" style="color:var(--n-amber)">Projects</span></div>
+      <div class="n-lc-arr">&rarr;</div>
+      <div class="n-lcs"><span class="n-lcs-num">03</span><span class="n-lcs-name" style="color:var(--n-purple)">Standards</span></div>
+      <div class="n-lc-arr">&rarr;</div>
+      <div class="n-lcs"><span class="n-lcs-num">04</span><span class="n-lcs-name" style="color:var(--n-green)">Audits</span></div>
+      <div class="n-lc-arr">&#8635;</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROBLEM ──────────────────────────────────────── -->
+<section id="problem" class="n-sec">
+  <div class="n-wrap">
+    <div class="n-label">The Problem</div>
+    <h2 class="n-h2" style="max-width:620px;">Your network runs on four disconnected tools.<br>The facility falls through the gaps between them.</h2>
+    <p style="font-size:14px;color:var(--n-muted);max-width:500px;margin-bottom:40px;line-height:1.6;">Planning lives in Excel. Construction lives in SAP or MS Project. Standards arrive as a PDF from HQ. Audits happen on a clipboard. Each tool knows its own slice. None of them knows the facility.</p>
+    <div class="n-grid4">
+      <div style="padding:22px;">
+        <div class="n-tool-s">01 &middot; Planning</div><div class="n-tool-app">Excel</div>
+        <div class="n-tool-sc">Coverage, candidate sites, capex planning</div>
+        <div class="n-tool-kn"><strong>Knows:</strong> its own cells<br><strong>Doesn&rsquo;t know:</strong> the project it approved</div>
+      </div>
+      <div style="padding:22px;">
+        <div class="n-tool-s">02 &middot; Construction</div><div class="n-tool-app">SAP / MS Project</div>
+        <div class="n-tool-sc">Stages, milestones, budget tracking</div>
+        <div class="n-tool-kn"><strong>Knows:</strong> this project<br><strong>Doesn&rsquo;t know:</strong> why it exists</div>
+      </div>
+      <div style="padding:22px;">
+        <div class="n-tool-s">03 &middot; Standards</div><div class="n-tool-app">PDF from HQ</div>
+        <div class="n-tool-sc">Criteria, categories, compliance thresholds</div>
+        <div class="n-tool-kn"><strong>Knows:</strong> the spec<br><strong>Doesn&rsquo;t know:</strong> who&rsquo;s failing it</div>
+      </div>
+      <div style="padding:22px;">
+        <div class="n-tool-s">04 &middot; Audits</div><div class="n-tool-app">Clipboard / Spreadsheet</div>
+        <div class="n-tool-sc">On-site findings, non-conformances</div>
+        <div class="n-tool-kn"><strong>Knows:</strong> what failed<br><strong>Doesn&rsquo;t know:</strong> what to do next</div>
+      </div>
+    </div>
+    <div class="n-seam-bar">&uarr; every seam between these tools is where decisions, context, and accountability get lost</div>
+    <div class="n-fail-item"><div class="n-fail-dot"></div><div class="n-fail-txt">A site approved in a planning deck reaches the project team as an email &mdash; stripped of its rationale.</div></div>
+    <div class="n-fail-item"><div class="n-fail-dot"></div><div class="n-fail-txt">A standards update from HQ takes four to six weeks to reach the retailers it affects, updated by hand, one criterion at a time.</div></div>
+    <div class="n-fail-item"><div class="n-fail-dot"></div><div class="n-fail-txt">An audit catches a failure. Fixing it means opening a project in a different tool, starting the context from scratch.</div></div>
+    <div class="n-fail-item"><div class="n-fail-dot"></div><div class="n-fail-txt">No one can answer &ldquo;what&rsquo;s the full state of this facility?&rdquo; without opening four systems.</div></div>
+  </div>
+</section>
+
+<!-- ── WHO IT'S FOR ────────────────────────────────── -->
+<section id="who" class="n-sec">
+  <div class="n-wrap">
+    <div class="n-label">Who It&rsquo;s For</div>
+    <div class="n-top">
+      <div><h2 class="n-h2">One platform. Three roles. One aligned network.</h2>
+      <p class="n-sub">NOS surfaces different things depending on who you are &mdash; the same data, scoped to your authority.</p></div>
+    </div>
+    <div class="n-grid3">
+      <div class="bx--tile">
+        <div class="n-role-hdr"><div class="n-avatar">MA</div>
+          <div><div class="n-rtitle">OEM Regional Director</div><div class="n-rorg" style="color:var(--n-blue)">Apex MENA &middot; OEM</div></div>
+          <span class="bx--tag bx--tag--blue" style="margin-left:auto;">Strategic</span></div>
+        <p class="n-rpain">You approve decisions that cross six countries and six importers. The intelligence that drove the decision and the sign-off live in separate systems &mdash; or your inbox.</p>
+        <div class="n-rwin">NOS gives you one surface: network state, pending approvals, and the signed record of every gate &mdash; without opening a second tool.</div>
+      </div>
+      <div class="bx--tile">
+        <div class="n-role-hdr"><div class="n-avatar">FK</div>
+          <div><div class="n-rtitle">Importer Principal</div><div class="n-rorg" style="color:var(--n-amber)">Northern Star Motors</div></div>
+          <span class="bx--tag bx--tag--warm-gray" style="margin-left:auto;">Operational</span></div>
+        <p class="n-rpain">You&rsquo;re responsible for your retailers&rsquo; compliance, your market&rsquo;s projects, and your capex against what HQ approved &mdash; but your view is filtered through reports you didn&rsquo;t write.</p>
+        <div class="n-rwin">NOS scopes everything to your market: your retailers, your projects, your compliance gap &mdash; with actions, not just reports.</div>
+      </div>
+      <div class="bx--tile">
+        <div class="n-role-hdr"><div class="n-avatar">AI</div>
+          <div><div class="n-rtitle">Importer Compliance Lead</div><div class="n-rorg" style="color:var(--n-green)">Pearl Motor Group</div></div>
+          <span class="bx--tag bx--tag--green" style="margin-left:auto;">Compliance</span></div>
+        <p class="n-rpain">You run self-audit cycles across a portfolio of retailers. Chasing submissions, triaging findings, and escalating capital-grade failures currently happens in email threads.</p>
+        <div class="n-rwin">NOS runs the cycle for you: AI triages submissions, flags what needs human review, and escalates findings directly to a project &mdash; not an email.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── LIFECYCLE ─────────────────────────────────────── -->
+<section id="lifecycle" class="n-sec">
+  <div class="n-wrap">
+    <div class="n-label">The Lifecycle</div>
+    <div class="n-top">
+      <div><h2 class="n-h2">Every facility is a physical building. NOS manages its entire life.</h2>
+      <p class="n-sub">A facility is planned, then built as a project, then operates under standards, and audits keep it honest for the rest of its life. In that order.</p></div>
+    </div>
+    <div class="n-callout">
+      <div style="font-size:20px;flex-shrink:0;margin-top:2px;">&#127970;</div>
+      <p>The four modules aren&rsquo;t a random pile of features. They&rsquo;re the <strong>life stages of a dealership</strong> &mdash; in order. A facility is <strong>planned</strong>, then <strong>built as a project</strong>, then it <strong>operates under standards</strong>, and <strong>audits keep it honest</strong> for the rest of its life. That sequence is the spine the whole product hangs on.</p>
+    </div>
+    <div class="n-grid4">
+      <!-- PLANNING -->
+      <div class="n-media-card">
+        <div class="n-ph n-ph-ss n-ph-stage" style="border-radius:0;">
+          <div class="n-ph-inner"><span class="bx--tag bx--tag--blue">&#128248; Screenshot</span>
+          <div class="n-ph-desc">Network map &mdash; whitespace heat scores, coverage rings, candidate site modeller active</div></div>
+        </div>
+        <div class="n-card-body">
+          <div style="display:flex;justify-content:space-between;margin-bottom:14px;">
+            <span class="n-pill n-pl">Planning</span><span style="font-family:var(--mono);font-size:18px;font-weight:700;color:var(--n-dim);">01</span></div>
+          <div style="font-size:15px;font-weight:700;color:var(--n-tx);margin-bottom:8px;">Network Planning</div>
+          <div style="font-size:12px;color:var(--n-muted);line-height:1.65;margin-bottom:16px;">Should we open a site here? Decide to add &mdash; or close. Coverage and market share move in real time as you model.</div>
+          <ul class="n-caps"><li>60-min drive-time coverage, HNWI-weighted</li><li>Whitespace heat score (0&ndash;100) per cell</li><li>OEM + importer co-sign before anything moves</li></ul>
+        </div>
+      </div>
+      <!-- PROJECTS -->
+      <div class="n-media-card">
+        <div class="n-ph n-ph-ss n-ph-stage" style="border-radius:0;">
+          <div class="n-ph-inner"><span class="bx--tag bx--tag--warm-gray">&#128248; Screenshot</span>
+          <div class="n-ph-desc">Project stage tracker &mdash; 8-stage greenfield lifecycle, signed / unsigned gate indicators visible</div></div>
+        </div>
+        <div class="n-card-body">
+          <div style="display:flex;justify-content:space-between;margin-bottom:14px;">
+            <span class="n-pill n-pp">Projects</span><span style="font-family:var(--mono);font-size:18px;font-weight:700;color:var(--n-dim);">02</span></div>
+          <div style="font-size:15px;font-weight:700;color:var(--n-tx);margin-bottom:8px;">Project Execution</div>
+          <div style="font-size:12px;color:var(--n-muted);line-height:1.65;margin-bottom:16px;">An approved site becomes a project automatically, stamped with the right lifecycle template. AI pre-reviews design packs before a human opens them.</div>
+          <ul class="n-caps"><li>Per-type lifecycles: 8 stages (greenfield), 4 (closure), 6 (EV)</li><li>AI design-pack pre-review against live standards</li><li>Two-party signed gate to release construction</li></ul>
+        </div>
+      </div>
+      <!-- STANDARDS -->
+      <div class="n-media-card">
+        <div class="n-ph n-ph-ss n-ph-stage" style="border-radius:0;">
+          <div class="n-ph-inner"><span class="bx--tag bx--tag--purple">&#128248; Screenshot</span>
+          <div class="n-ph-desc">Standards cascade in progress &mdash; criteria list updating across 42 retailers, version diff visible</div></div>
+        </div>
+        <div class="n-card-body">
+          <div style="display:flex;justify-content:space-between;margin-bottom:14px;">
+            <span class="n-pill n-ps">Standards</span><span style="font-family:var(--mono);font-size:18px;font-weight:700;color:var(--n-dim);">03</span></div>
+          <div style="font-size:15px;font-weight:700;color:var(--n-tx);margin-bottom:8px;">Standards</div>
+          <div style="font-size:12px;color:var(--n-muted);line-height:1.65;margin-bottom:16px;">The rulebook every facility must meet. HQ sends a PDF; NOS turns it into structured criteria that cascade to all 42 retailers in ninety seconds.</div>
+          <ul class="n-caps"><li>PDF ingestion &rarr; structured criteria extraction</li><li>Network-wide cascade on publish (90 seconds)</li><li>All audits pick up new criteria automatically</li></ul>
+        </div>
+      </div>
+      <!-- AUDITS -->
+      <div class="n-media-card">
+        <div class="n-ph n-ph-ss n-ph-stage" style="border-radius:0;">
+          <div class="n-ph-inner"><span class="bx--tag bx--tag--green">&#128248; Screenshot</span>
+          <div class="n-ph-desc">Compliance heatmap &mdash; importer &times; category grid, red/amber/green cells, deviation indicators</div></div>
+        </div>
+        <div class="n-card-body">
+          <div style="display:flex;justify-content:space-between;margin-bottom:14px;">
+            <span class="n-pill n-pa">Audits</span><span style="font-family:var(--mono);font-size:18px;font-weight:700;color:var(--n-dim);">04</span></div>
+          <div style="font-size:15px;font-weight:700;color:var(--n-tx);margin-bottom:8px;">Audits</div>
+          <div style="font-size:12px;color:var(--n-muted);line-height:1.65;margin-bottom:16px;">Inspect it on a schedule &mdash; on-site and self-reported. AI triages in seconds. Capital-grade findings escalate straight to a project.</div>
+          <ul class="n-caps"><li>AI photo comparison: this visit vs. last</li><li>Self-audit triage with AI pre-screening</li><li>Capital findings escalate straight to a project</li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="n-loop-cta">
+      <div>
+        <div style="font-size:15px;font-weight:700;color:var(--n-tx);">&#8635;&nbsp;&nbsp;The loop closes itself.</div>
+        <div style="font-size:12px;color:var(--n-muted);margin-top:3px;">A new standard re-evaluates the whole network. A failed audit spawns the project to fix it. A market shift reopens the plan.</div>
+      </div>
+      <button class="bx--btn bx--btn--primary">See one facility go all the way around &rarr;</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── THE SEAM ──────────────────────────────────────── -->
+<section id="seam" class="n-sec">
+  <div class="n-wrap">
+    <div class="n-label">How It All Connects</div>
+    <div class="n-top">
+      <div><h2 class="n-h2">The modules react to each other in real time.<br>That connection is the product.</h2>
+      <p class="n-sub">It&rsquo;s not a straight line &mdash; it&rsquo;s a loop. And there are two specific routes the loop takes, depending on what the audit finds.</p></div>
+    </div>
+    <div class="n-seam-box">
+      <div class="n-seam-hdr">
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--n-tx);margin-bottom:2px;">Event trace &middot; Screen recording</div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--n-muted);">HQ publishes Apex Retail Standards v4.0 &mdash; EV-readiness additions &mdash; full cascade</div>
+        </div>
+        <div class="n-seam-trigger">v3.4 &rarr; v4.0 &middot; PUBLISH</div>
+      </div>
+      <!-- Recording placeholder -->
+      <div style="padding:20px;border-bottom:1px solid var(--n-border);">
+        <div class="n-ph n-ph-rec n-ph-seam" style="height:248px;">
+          <div class="n-ph-inner">
+            <span class="bx--tag bx--tag--teal">&#9210; Screen Recording &middot; 15&ndash;20 sec loop</span>
+            <div class="n-ph-desc">Capture the full cascade: HQ publishes v4.0 &rarr; AI extracts 6 new EV criteria &rarr; compliance heatmap updates across 42 retailers &rarr; 8 projects auto-spawn &rarr; Eastern Province coverage score recalculates</div>
+            <div class="n-ph-spec">16:9 &middot; autoplay &middot; muted &middot; loop &middot; no browser chrome &middot; dark theme</div>
+          </div>
+        </div>
+      </div>
+      <!-- Outcome legend -->
+      <div class="n-seam-legend">
+        <div class="n-leg-step"><span class="n-pulse np-std"></span><span class="n-leg-name">Standardize</span><span class="bx--tag bx--tag--purple">v4.0 Published</span></div>
+        <div style="color:var(--n-dim);font-size:12px;">&rarr;</div>
+        <div class="n-leg-step"><span class="n-pulse np-audit"></span><span class="n-leg-name">Audits</span><span class="bx--tag bx--tag--red">14 new failures</span></div>
+        <div style="color:var(--n-dim);font-size:12px;">&rarr;</div>
+        <div class="n-leg-step"><span class="n-pulse np-build"></span><span class="n-leg-name">Projects</span><span class="bx--tag bx--tag--warm-gray">8 projects spawned</span></div>
+        <div style="color:var(--n-dim);font-size:12px;">&rarr;</div>
+        <div class="n-leg-step"><span class="n-pulse np-plan"></span><span class="n-leg-name">Planning</span><span class="bx--tag bx--tag--blue">Coverage updated</span></div>
+      </div>
+      <!-- Loops header -->
+      <div class="n-loops-header">Two feedback routes &mdash; both run automatically</div>
+      <!-- Two loops -->
+      <div class="n-loops-grid">
+        <div class="n-loop-cell">
+          <div class="n-loop-lbl">Loop A &middot; Audit failure &rarr; Capex project</div>
+          <div class="n-loop-flow">
+            <span class="n-pill n-pa">Audits</span>
+            <div class="n-loop-mid">
+              <div class="n-loop-trig">finding: EV_READY below threshold<br>classified capital-grade</div>
+              <div class="n-loop-line"></div>
+            </div>
+            <span class="n-pill n-pp">Projects</span>
+          </div>
+          <div class="n-loop-out">EV conversion project created automatically with 6-stage template. Two-party sign-off requested. The full context of the audit finding travels with the project.</div>
+        </div>
+        <div class="n-loop-cell">
+          <div class="n-loop-lbl">Loop B &middot; Chronically weak site &rarr; Closure candidate</div>
+          <div class="n-loop-flow">
+            <span class="n-pill n-pa">Audits</span>
+            <div class="n-loop-mid">
+              <div class="n-loop-trig">3 consecutive cycles below 60%<br>remediation stalled</div>
+              <div class="n-loop-line"></div>
+            </div>
+            <span class="n-pill n-pl">Planning</span>
+          </div>
+          <div class="n-loop-out">Site flagged as closure candidate in Network Planning. Five-year opex saving calculated net of decommission cost. OEM + importer co-sign required before anything moves.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── AI ────────────────────────────────────────────── -->
+<section id="ai" class="n-sec">
+  <div class="n-wrap">
+    <div class="n-label">AI Across the Lifecycle</div>
+    <div class="n-top">
+      <div><h2 class="n-h2">AI inside every stage. Structured results, not generated text.</h2>
+      <p class="n-sub">Not a chat assistant bolted onto an enterprise tool &mdash; AI embedded at four decision points where it removes the most friction.</p></div>
+    </div>
+    <div class="n-grid2">
+      <div class="n-media-card">
+        <div class="n-ph n-ph-gif n-ph-ai" style="border-radius:0;">
+          <div class="n-ph-inner"><span class="bx--tag bx--tag--purple">&#127902; GIF &middot; 4&ndash;8 sec loop</span>
+          <div class="n-ph-desc">AI gap list populating: rows resolving to &check; or &cross;, conformance score counting up, &ldquo;Requires resubmission&rdquo; verdict appearing</div></div>
+        </div>
+        <div class="n-card-body">
+          <div><span class="bx--tag bx--tag--warm-gray">Projects</span></div>
+          <div class="n-ai-action">Design Pack Pre-Review</div>
+          <div class="n-ai-desc">Before a reviewer opens a design pack, AI checks it against the live standards version &mdash; flagging gaps and non-conformances by category.</div>
+          <div class="n-ai-ret"><div class="n-ai-rlbl">Returns to reviewer</div>
+          <div class="n-ai-rtxt">Gap list by category &middot; Conformance score &middot; Ready / Resubmit verdict</div></div>
+        </div>
+      </div>
+      <div class="n-media-card">
+        <div class="n-ph n-ph-gif n-ph-ai" style="border-radius:0;">
+          <div class="n-ph-inner"><span class="bx--tag bx--tag--purple">&#127902; GIF &middot; 4&ndash;8 sec loop</span>
+          <div class="n-ph-desc">Self-audit queue: items resolving from &ldquo;Pending&rdquo; to &ldquo;Cleared&rdquo; or &ldquo;Flagged&rdquo; in rapid succession, rationale appearing on flagged items</div></div>
+        </div>
+        <div class="n-card-body">
+          <div><span class="bx--tag bx--tag--green">Audits</span></div>
+          <div class="n-ai-action">Self-Audit Triage</div>
+          <div class="n-ai-desc">AI processes a batch of self-audit submissions in seconds: clearing straightforward passes, flagging borderline items for human review.</div>
+          <div class="n-ai-ret"><div class="n-ai-rlbl">Returns to compliance lead</div>
+          <div class="n-ai-rtxt">Per-item verdict &middot; Rationale for each flag &middot; Recommended decision</div></div>
+        </div>
+      </div>
+      <div class="n-media-card">
+        <div class="n-ph n-ph-gif n-ph-ai" style="border-radius:0;">
+          <div class="n-ph-inner"><span class="bx--tag bx--tag--purple">&#127902; GIF &middot; 4&ndash;8 sec loop</span>
+          <div class="n-ph-desc">Side-by-side photo diff: previous visit vs. current, AI highlighting changed areas with overlays, diff summary appearing below</div></div>
+        </div>
+        <div class="n-card-body">
+          <div><span class="bx--tag bx--tag--green">Audits</span></div>
+          <div class="n-ai-action">Photo-to-Photo Comparison</div>
+          <div class="n-ai-desc">AI compares this visit&rsquo;s photos to the previous audit&rsquo;s, surfacing changes a reviewer might miss across hundreds of images.</div>
+          <div class="n-ai-ret"><div class="n-ai-rlbl">Returns to auditor</div>
+          <div class="n-ai-rtxt">Diff summary by criterion &middot; New failures since last visit &middot; Improvements confirmed</div></div>
+        </div>
+      </div>
+      <div class="n-media-card">
+        <div class="n-ph n-ph-gif n-ph-ai" style="border-radius:0;">
+          <div class="n-ph-inner"><span class="bx--tag bx--tag--purple">&#127902; GIF &middot; 4&ndash;8 sec loop</span>
+          <div class="n-ph-desc">PDF being parsed: criteria rows appearing in structured list, ambiguous items flagged amber, delta vs. v3.4 shown in right column</div></div>
+        </div>
+        <div class="n-card-body">
+          <div><span class="bx--tag bx--tag--purple">Standards</span></div>
+          <div class="n-ai-action">Standards PDF Ingestion</div>
+          <div class="n-ai-desc">AI parses the PDF, extracts criteria into structured data, and flags ambiguities for human confirmation before cascade.</div>
+          <div class="n-ai-ret"><div class="n-ai-rlbl">Returns to OEM standards lead</div>
+          <div class="n-ai-rtxt">Extracted criteria list &middot; Delta vs. prior version &middot; Ambiguities requiring human call</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── OUTCOMES ──────────────────────────────────────── -->
+<section id="outcomes" style="background:var(--n-card);border-top:1px solid var(--n-border);border-bottom:1px solid var(--n-border);padding:56px 0;">
+  <div class="n-wrap">
+    <div class="n-grid5">
+      <div class="n-out-cell"><div class="n-out-val" style="color:var(--n-blue)">90s</div><div class="n-out-lbl">Standards cascade to all retailers</div><div class="n-out-sub">vs. 4&ndash;6 weeks manually</div></div>
+      <div class="n-out-cell"><div class="n-out-val" style="color:var(--n-green)">6&ndash;8w</div><div class="n-out-lbl">Single-market pilot live from signed scope</div><div class="n-out-sub">2 engineers + 1 data lead</div></div>
+      <div class="n-out-cell"><div class="n-out-val" style="color:var(--n-amber)">4&rarr;1</div><div class="n-out-lbl">Disconnected tools replaced</div><div class="n-out-sub">Excel &middot; SAP &middot; PDF &middot; Clipboard</div></div>
+      <div class="n-out-cell"><div class="n-out-val" style="color:var(--n-purple)">42</div><div class="n-out-lbl">Retailers updated in a single publish</div><div class="n-out-sub">6 importers &middot; 6 countries</div></div>
+      <div class="n-out-cell"><div class="n-out-val" style="color:var(--n-tx)">0</div><div class="n-out-lbl">Audit findings that sit on a list</div><div class="n-out-sub">capital findings escalate automatically</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DIFFERENTIATORS ───────────────────────────────── -->
+<section id="diff" class="n-sec">
+  <div class="n-wrap">
+    <div class="n-label">Why This Beats Stitched-Together Tools</div>
+    <div class="n-top" style="margin-bottom:36px;">
+      <div><h2 class="n-h2">What you&rsquo;d otherwise stitch together &mdash; and why it doesn&rsquo;t hold.</h2></div>
+    </div>
+    <div class="bx--structured-list">
+      <div class="bx--structured-list-thead">
+        <div class="bx--structured-list-row bx--structured-list-row--header-row">
+          <div class="bx--structured-list-th">Without NOS</div>
+          <div class="bx--structured-list-th">With NOS</div>
+        </div>
+      </div>
+      <div class="bx--structured-list-tbody">
+        <div class="bx--structured-list-row"><div class="bx--structured-list-td">Four tools &mdash; Excel, SAP, a PDF, a clipboard &mdash; each owning one stage</div><div class="bx--structured-list-td">One platform that owns the whole facility lifecycle</div></div>
+        <div class="bx--structured-list-row"><div class="bx--structured-list-td">Dashboards that report on the network</div><div class="bx--structured-list-td">A workflow that moves the facility through its life</div></div>
+        <div class="bx--structured-list-row"><div class="bx--structured-list-td">A chat assistant bolted onto an enterprise tool</div><div class="bx--structured-list-td">AI inside every stage, returning structured results</div></div>
+        <div class="bx--structured-list-row"><div class="bx--structured-list-td">DocuSign plus a spreadsheet log</div><div class="bx--structured-list-td">Multi-party PAdES signatures, audit-trailed, at every gate</div></div>
+        <div class="bx--structured-list-row"><div class="bx--structured-list-td">Generic project tools forcing one template on every job</div><div class="bx--structured-list-td">Per-type lifecycles &mdash; a closure isn&rsquo;t a greenfield isn&rsquo;t an EV conversion</div></div>
+        <div class="bx--structured-list-row"><div class="bx--structured-list-td">Standards as PDFs and audits on clipboards, disconnected</div><div class="bx--structured-list-td">Standards as data that drive the audits &mdash; findings that become projects</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GOVERNANCE ────────────────────────────────────── -->
+<section id="gov" class="n-sec n-sec-bg">
+  <div class="n-wrap">
+    <div class="n-label">Governance</div>
+    <div class="n-gov-layout">
+      <div>
+        <h2 class="n-h2" style="margin-bottom:20px;">Built for networks where every stage crosses two signing authorities.</h2>
+        <p class="n-gov-p">You set the standard. The importer owns the market. Without a structured signing chain, one party acts unilaterally &mdash; an OEM approves a site the importer hasn&rsquo;t committed to, or a compliance finding gets lost in the handoff.</p>
+        <p class="n-gov-p">Role-switching, scope-filtered access, two-party PAdES signatures, and a full audit trail are core to NOS &mdash; used the same way at every stage of the lifecycle.</p>
+        <p class="n-gov-p">One signing investment, used across the entire lifecycle.</p>
+      </div>
+      <div class="n-sign-chain">
+        <div class="n-sign-hdr">Signing chain &middot; Apex MENA network</div>
+        <div class="n-sign-row"><div class="n-sign-gate">SITE APPROVAL</div><div class="n-sign-pts"><div class="n-signer"><span class="n-sdot" style="background:var(--n-blue)"></span>OEM Regional Director</div><div class="n-signer"><span class="n-sdot" style="background:var(--n-amber)"></span>Importer Principal</div></div><span class="bx--tag bx--tag--green">Required</span></div>
+        <div class="n-sign-row"><div class="n-sign-gate">DESIGN RELEASE</div><div class="n-sign-pts"><div class="n-signer"><span class="n-sdot" style="background:var(--n-blue)"></span>OEM Design Lead</div><div class="n-signer"><span class="n-sdot" style="background:var(--n-amber)"></span>Importer Principal</div></div><span class="bx--tag bx--tag--green">Required</span></div>
+        <div class="n-sign-row"><div class="n-sign-gate">STD. PUBLISH</div><div class="n-sign-pts"><div class="n-signer"><span class="n-sdot" style="background:var(--n-blue)"></span>OEM Standards Lead</div></div><span class="bx--tag bx--tag--blue">OEM only</span></div>
+        <div class="n-sign-row"><div class="n-sign-gate">AUDIT CLOSE</div><div class="n-sign-pts"><div class="n-signer"><span class="n-sdot" style="background:var(--n-blue)"></span>OEM Audit Manager</div><div class="n-signer"><span class="n-sdot" style="background:var(--n-green)"></span>Importer Compliance Lead</div></div><span class="bx--tag bx--tag--green">Required</span></div>
+        <div class="n-sign-row"><div class="n-sign-gate">DEVIATION</div><div class="n-sign-pts"><div class="n-signer"><span class="n-sdot" style="background:var(--n-blue)"></span>OEM Regional Director</div></div><span class="bx--tag bx--tag--warm-gray">OEM + expiry</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GETTING LIVE ──────────────────────────────────── -->
+<section id="live" class="n-sec">
+  <div class="n-wrap">
+    <div class="n-label">Getting Live</div>
+    <div class="n-top">
+      <div><h2 class="n-h2">Live on your network in 6&ndash;8 weeks from signed scope.</h2>
+      <p class="n-sub">Scoped integration, not a research project. Start with planning, or start with standards-and-audit, and add stages as trust builds.</p></div>
+    </div>
+    <div class="n-live-layout">
+      <div class="n-card">
+        <div class="n-tl-hdr">Single-market pilot &middot; week by week</div>
+        <div class="n-tl-row"><div class="n-tl-wk">Wk 1&ndash;2</div><div><div class="n-tl-ms">Data scoping</div><div class="n-tl-d">DMS export &middot; standards loaded &middot; signing chain mapped</div></div><span class="bx--tag bx--tag--blue">Setup</span></div>
+        <div class="n-tl-row"><div class="n-tl-wk">Wk 3&ndash;4</div><div><div class="n-tl-ms">Market volume feed + retailer profiles</div><div class="n-tl-d">Coverage model running &middot; compliance baselines set</div></div><span class="bx--tag bx--tag--blue">Integration</span></div>
+        <div class="n-tl-row"><div class="n-tl-wk">Wk 5&ndash;6</div><div><div class="n-tl-ms">Pilot run with your team</div><div class="n-tl-d">One audit cycle end-to-end &middot; signing chain tested</div></div><span class="bx--tag bx--tag--warm-gray">Pilot</span></div>
+        <div class="n-tl-row"><div class="n-tl-wk">Wk 7&ndash;8</div><div><div class="n-tl-ms">Live on your market</div><div class="n-tl-d">Full access &middot; stages added as trust builds</div></div><span class="bx--tag bx--tag--green">Live</span></div>
+      </div>
+      <div>
+        <div style="font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--n-dim);margin-bottom:12px;">What you bring</div>
+        <div class="n-bring"><div class="n-bring-ico">&#128203;</div><div><div class="n-bring-t">DMS export</div><div class="n-bring-d">Retailer list, formats, locations, UIO data</div></div></div>
+        <div class="n-bring"><div class="n-bring-ico">&#128196;</div><div><div class="n-bring-t">Standards PDF</div><div class="n-bring-d">Your current retail standards document</div></div></div>
+        <div class="n-bring"><div class="n-bring-ico">&#128202;</div><div><div class="n-bring-t">Market volume feed</div><div class="n-bring-d">Registration or sales data by geography</div></div></div>
+        <div class="n-bring"><div class="n-bring-ico">&#128272;</div><div><div class="n-bring-t">Signing chain</div><div class="n-bring-d">Named roles and authorities per gate</div></div></div>
+        <div class="n-bring"><div class="n-bring-ico">&#128100;</div><div><div class="n-bring-t">Two contacts</div><div class="n-bring-d">A network analyst + an IT contact on your side</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DEMO PREVIEW ──────────────────────────────────── -->
+<section id="demo-preview" class="n-sec n-sec-bg">
+  <div class="n-wrap">
+    <div class="n-label">What You&rsquo;ll See</div>
+    <div class="n-top">
+      <div><h2 class="n-h2">22 minutes. One regional network, end to end.</h2><p class="n-sub">Live on a reference network. Then mapped to yours.</p></div>
+      <div style="text-align:right;flex-shrink:0;"><div style="font-family:var(--mono);font-size:28px;font-weight:700;color:var(--n-blue);letter-spacing:-.03em;">22 min</div><div style="font-family:var(--mono);font-size:11px;color:var(--n-muted);">No prep needed</div></div>
+    </div>
+    <div class="n-grid2">
+      <div class="n-media-card">
+        <div class="n-ph n-ph-ss n-ph-demo" style="border-radius:0;">
+          <div class="n-ph-inner"><span class="bx--tag bx--tag--blue">&#128248; Screenshot</span>
+          <div class="n-ph-desc">Compliance heatmap mid-cascade &mdash; cells updating, 14 new red failures highlighted</div></div>
+        </div>
+        <div style="padding:16px;"><div class="n-demo-hdr"><div class="n-demo-num">1</div><div class="n-demo-t">Standards update cascades across 42 retailers</div><div class="n-demo-time">MIN 1&ndash;6</div></div>
+        <div class="n-demo-desc">HQ uploads v4.0. One publish. Heatmap updates in real time across the full network.</div></div>
+      </div>
+      <div class="n-media-card">
+        <div class="n-ph n-ph-ss n-ph-demo" style="border-radius:0;">
+          <div class="n-ph-inner"><span class="bx--tag bx--tag--blue">&#128248; Screenshot</span>
+          <div class="n-ph-desc">Self-audit triage queue &mdash; items resolving with AI verdicts, one item flagged capital-grade</div></div>
+        </div>
+        <div style="padding:16px;"><div class="n-demo-hdr"><div class="n-demo-num">2</div><div class="n-demo-t">Audit catches the new failure &mdash; AI fires</div><div class="n-demo-time">MIN 7&ndash;12</div></div>
+        <div class="n-demo-desc">AI triages the batch in seconds. One capital-grade finding. Watch it escalate.</div></div>
+      </div>
+      <div class="n-media-card">
+        <div class="n-ph n-ph-ss n-ph-demo" style="border-radius:0;">
+          <div class="n-ph-inner"><span class="bx--tag bx--tag--blue">&#128248; Screenshot</span>
+          <div class="n-ph-desc">New project from audit finding &mdash; EV conversion template, stage tracker, audit context panel visible</div></div>
+        </div>
+        <div style="padding:16px;"><div class="n-demo-hdr"><div class="n-demo-num">3</div><div class="n-demo-t">The finding becomes a project &mdash; automatically</div><div class="n-demo-time">MIN 13&ndash;17</div></div>
+        <div class="n-demo-desc">Capital finding routes to a new project with the right template. Full audit context travels with it.</div></div>
+      </div>
+      <div class="n-media-card">
+        <div class="n-ph n-ph-ss n-ph-demo" style="border-radius:0;">
+          <div class="n-ph-inner"><span class="bx--tag bx--tag--blue">&#128248; Screenshot</span>
+          <div class="n-ph-desc">Candidate site modeller &mdash; Eastern Province, heat score updating live, two-party sign-off panel open</div></div>
+        </div>
+        <div style="padding:16px;"><div class="n-demo-hdr"><div class="n-demo-num">4</div><div class="n-demo-t">A fresh site &mdash; planned, modelled, co-signed</div><div class="n-demo-time">MIN 18&ndash;22</div></div>
+        <div class="n-demo-desc">Eastern Province whitespace. Drop the candidate. OEM and importer sign. Site enters the queue.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FINAL CTA ─────────────────────────────────────── -->
+<section class="n-cta-sec">
+  <div class="n-wrap">
+    <div class="n-eyebrow" style="justify-content:center;"><span class="n-dot"></span>Watch one facility travel the full lifecycle</div>
+    <h2 class="n-cta-hl">Book a Demo</h2>
+    <p class="n-cta-sub">22 minutes. A live regional network end to end: standards, audit, project, plan &mdash; with real AI firing at every stage. No prep needed.</p>
+    <div style="display:flex;align-items:center;justify-content:center;gap:10px;">
+      <button class="bx--btn bx--btn--primary" style="font-size:14px;padding:12px 24px;">Book a Demo &rarr;</button>
+    </div>
+    <div class="n-cta-sm">Prefer to start small? <a href="#">Run a 4-week scenario exercise on your own data &rarr;</a></div>
+  </div>
+</section>
+
+<!-- ── FOOTER ────────────────────────────────────────── -->
+<footer class="n-footer">
+  <div class="n-wrap"><div class="n-foot-in">
+    <div class="n-foot-br">Bracketworks NOS &middot; Facility Lifecycle Platform &middot; &copy; 2026</div>
+    <ul class="n-foot-lks"><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li><li><a href="#">Contact</a></li></ul>
+  </div></div>
+</footer>
+</body>
+</html>

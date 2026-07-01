@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style data-omelette-print-defaults>
+@media print {
+  @page { margin: 0.5in; }
+  h1, h2, h3, h4, h5, h6 { break-after: avoid; }
+  figure, table, pre, blockquote, img, svg, tr, [class~="card" i] { break-inside: avoid; }
+  img, svg { max-width: 100%; }
+  p { orphans: 3; widows: 3; }
+}
+</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#0A0E17;font-family:'IBM Plex Sans',sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  ::selection{background:#2D5BFF;color:#fff}
+  a{text-decoration:none;color:inherit}
+  image-slot{display:block}
+  @keyframes nosBlink{0%,100%{opacity:1}50%{opacity:.25}}
+</style>
+<script src="image-slot.js"></script>
+</helmet>
+
+<!-- ════════ NAV ════════ -->
+<header style="position:sticky;top:0;z-index:100;background:rgba(8,11,17,.86);backdrop-filter:blur(16px);border-bottom:1px solid #161C28">
+  <div style="max-width:1180px;margin:0 auto;padding:16px 48px;display:flex;align-items:center;justify-content:space-between;gap:24px">
+    <a href="#hero" style="display:flex;align-items:baseline;gap:9px">
+      <span style="font-size:19px;font-weight:600;letter-spacing:.02em;color:#fff">NOS</span>
+      <span style="font-size:12px;color:#6B7892">by Bracketworks</span>
+    </a>
+    <nav style="display:flex;gap:26px">
+      <a href="#lifecycle" style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8794A8">Lifecycle</a>
+      <a href="#seam" style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8794A8">How it connects</a>
+      <a href="#diff" style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8794A8">Why NOS</a>
+      <a href="#live" style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8794A8">Getting live</a>
+      <a href="#demo" style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8794A8">Demo</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:16px">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5A667C">22-min walkthrough</span>
+      <a href="#cta" style="background:#2D5BFF;color:#fff;font-size:13px;font-weight:500;padding:9px 18px;">Book a demo</a>
+    </div>
+  </div>
+</header>
+
+<!-- ════════ HERO (dark) ════════ -->
+<section id="hero" data-screen-label="Hero" style="position:relative;overflow:hidden;background:radial-gradient(120% 90% at 72% -10%, rgba(45,91,255,.10) 0%, transparent 55%), #0A0E17;background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);background-size:auto, 60px 60px, 60px 60px">
+  <div style="max-width:1180px;margin:0 auto;padding:92px 48px 72px;display:grid;grid-template-columns:1.08fr .92fr;gap:60px;align-items:center">
+    <div>
+      <div style="display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.13em;color:#6E9BF5;margin-bottom:28px"><span style="width:6px;height:6px;background:#2D5BFF"></span>FACILITY LIFECYCLE PLATFORM · OEM RETAIL NETWORKS</div>
+      <h1 style="font-size:54px;line-height:1.07;letter-spacing:-.035em;font-weight:600;color:#fff;margin:0 0 24px">Right now, the full state of one facility lives across four tools. <span style="color:#4476F0">None of them knows the others exist.</span></h1>
+      <p style="font-size:17px;line-height:1.6;color:#94A1B6;max-width:440px;margin:0 0 34px">The whole life of every dealer facility — planned, built, run to a standard, and audited — on one surface, in one signed audit trail.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="#cta" style="display:inline-flex;align-items:center;gap:9px;background:#2D5BFF;color:#fff;font-size:14px;font-weight:500;padding:13px 22px;">Book a demo · 22-min walkthrough</a>
+        <a href="#lifecycle" style="display:inline-flex;align-items:center;background:transparent;color:#C3CEDF;font-size:14px;font-weight:500;padding:13px 22px;">See the full lifecycle ↓</a>
+      </div>
+    </div>
+    <div style="position:relative">
+      <div style="position:absolute;top:-14px;left:-2px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;color:#3E4A60;z-index:2">EXECUTIVE DASHBOARD · OEM REGIONAL DIRECTOR</div>
+      <image-slot id="hero-dash" shape="rounded" radius="0" style="width:100%;height:400px;" placeholder="Drop dashboard screenshot · 16:10 dark UI"></image-slot>
+    </div>
+  </div>
+  <!-- lifecycle strip -->
+  <div style="border-top:1px solid #161C28;background:#0C111B">
+    <div style="max-width:1180px;margin:0 auto;padding:0 48px;display:flex;align-items:stretch">
+      <div style="display:flex;align-items:center;gap:11px;padding:22px 28px 22px 0;border-right:1px solid #161C28;flex:1"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;color:#3E4A60">01</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.08em;color:#6E9BF5">PLANNING</span></div>
+      <div style="display:flex;align-items:center;padding:0 18px;color:#3E4A60;font-size:14px">→</div>
+      <div style="display:flex;align-items:center;gap:11px;padding:22px 28px;border-right:1px solid #161C28;flex:1"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;color:#3E4A60">02</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.08em;color:#E8A020">PROJECTS</span></div>
+      <div style="display:flex;align-items:center;padding:0 18px;color:#3E4A60;font-size:14px">→</div>
+      <div style="display:flex;align-items:center;gap:11px;padding:22px 28px;border-right:1px solid #161C28;flex:1"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;color:#3E4A60">03</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.08em;color:#9B7FF0">STANDARDS</span></div>
+      <div style="display:flex;align-items:center;padding:0 18px;color:#3E4A60;font-size:14px">→</div>
+      <div style="display:flex;align-items:center;gap:11px;padding:22px 28px;border-right:1px solid #161C28;flex:1"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;color:#3E4A60">04</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.08em;color:#19BA82">AUDITS</span></div>
+      <div style="display:flex;align-items:center;padding:0 0 0 18px;color:#4476F0;font-size:16px">↻</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ PROBLEM (light) ════════ -->
+<section id="problem" data-screen-label="Problem" style="background:#F4F5F7">
+  <div style="max-width:1180px;margin:0 auto;padding:96px 48px">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.14em;color:#2D5BFF;margin-bottom:26px">THE PROBLEM</div>
+    <h2 style="font-size:42px;line-height:1.13;letter-spacing:-.03em;font-weight:500;color:#14171D;margin:0 0 18px;max-width:720px">Your network runs on four disconnected tools. The facility falls through the gaps between them.</h2>
+    <p style="font-size:16px;line-height:1.6;color:#6B7280;max-width:560px;margin:0 0 52px">Planning lives in Excel. Construction lives in SAP or MS Project. Standards arrive as a PDF from HQ. Audits happen on a clipboard. Each tool knows its own slice. None of them knows the facility.</p>
+    <div style="background:#E4E6EB;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;overflow:hidden;margin-bottom:18px">
+      <div style="background:#fff;padding:28px"><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.08em;color:#2D5BFF;margin-bottom:14px">01 · PLANNING</div><div style="font-size:18px;font-weight:600;color:#14171D;margin-bottom:6px">Excel</div><div style="font-size:13px;color:#6B7280;line-height:1.55;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid #EEEFF2">Coverage, candidate sites, capex planning</div><div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#9AA0AC;line-height:1.7"><b style="color:#6B7280;font-weight:500">Knows:</b> its own cells<br><b style="color:#6B7280;font-weight:500">Doesn't know:</b> the project it approved</div></div>
+      <div style="background:#fff;padding:28px"><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.08em;color:#2D5BFF;margin-bottom:14px">02 · CONSTRUCTION</div><div style="font-size:18px;font-weight:600;color:#14171D;margin-bottom:6px">SAP / MS Project</div><div style="font-size:13px;color:#6B7280;line-height:1.55;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid #EEEFF2">Stages, milestones, budget tracking</div><div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#9AA0AC;line-height:1.7"><b style="color:#6B7280;font-weight:500">Knows:</b> this project<br><b style="color:#6B7280;font-weight:500">Doesn't know:</b> why it exists</div></div>
+      <div style="background:#fff;padding:28px"><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.08em;color:#2D5BFF;margin-bottom:14px">03 · STANDARDS</div><div style="font-size:18px;font-weight:600;color:#14171D;margin-bottom:6px">PDF from HQ</div><div style="font-size:13px;color:#6B7280;line-height:1.55;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid #EEEFF2">Criteria, categories, compliance thresholds</div><div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#9AA0AC;line-height:1.7"><b style="color:#6B7280;font-weight:500">Knows:</b> the spec<br><b style="color:#6B7280;font-weight:500">Doesn't know:</b> who's failing it</div></div>
+      <div style="background:#fff;padding:28px"><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.08em;color:#2D5BFF;margin-bottom:14px">04 · AUDITS</div><div style="font-size:18px;font-weight:600;color:#14171D;margin-bottom:6px">Clipboard / Sheet</div><div style="font-size:13px;color:#6B7280;line-height:1.55;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid #EEEFF2">On-site findings, non-conformances</div><div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#9AA0AC;line-height:1.7"><b style="color:#6B7280;font-weight:500">Knows:</b> what failed<br><b style="color:#6B7280;font-weight:500">Doesn't know:</b> what to do next</div></div>
+    </div>
+    <div style="text-align:center;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;color:#E5484D;margin-bottom:40px">↑ every seam between these tools is where decisions, context, and accountability get lost</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div style="display:flex;gap:12px;align-items:flex-start;background:#fff;padding:16px 18px"><span style="width:6px;height:6px;background:#E5484D;margin-top:7px;flex-shrink:0"></span><p style="font-size:13.5px;line-height:1.55;color:#6B5658;margin:0">A site approved in a planning deck reaches the project team as an email — stripped of its rationale.</p></div>
+      <div style="display:flex;gap:12px;align-items:flex-start;background:#fff;padding:16px 18px"><span style="width:6px;height:6px;background:#E5484D;margin-top:7px;flex-shrink:0"></span><p style="font-size:13.5px;line-height:1.55;color:#6B5658;margin:0">A standards update from HQ takes four to six weeks to reach the retailers it affects, updated by hand.</p></div>
+      <div style="display:flex;gap:12px;align-items:flex-start;background:#fff;padding:16px 18px"><span style="width:6px;height:6px;background:#E5484D;margin-top:7px;flex-shrink:0"></span><p style="font-size:13.5px;line-height:1.55;color:#6B5658;margin:0">An audit catches a failure. Fixing it means opening a project in a different tool, from scratch.</p></div>
+      <div style="display:flex;gap:12px;align-items:flex-start;background:#fff;padding:16px 18px"><span style="width:6px;height:6px;background:#E5484D;margin-top:7px;flex-shrink:0"></span><p style="font-size:13.5px;line-height:1.55;color:#6B5658;margin:0">No one can answer "what's the full state of this facility?" without opening four systems.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ WHO IT'S FOR (dark) ════════ -->
+<section id="who" data-screen-label="Who it's for" style="background:#0A0E17;border-top:1px solid #161C28">
+  <div style="max-width:1180px;margin:0 auto;padding:96px 48px">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.14em;color:#6E9BF5;margin-bottom:26px">WHO IT'S FOR</div>
+    <h2 style="font-size:42px;line-height:1.1;letter-spacing:-.03em;font-weight:500;color:#fff;margin:0 0 14px">One platform. Three roles. One aligned network.</h2>
+    <p style="font-size:16px;line-height:1.6;color:#94A1B6;max-width:520px;margin:0 0 48px">NOS surfaces different things depending on who you are — the same data, scoped to your authority.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+      <div style="background:#0F141E;padding:28px">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid #1A2030"><div style="width:36px;height:36px;background:#141A26;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;color:#8794A8;flex-shrink:0">MA</div><div style="flex:1"><div style="font-size:14px;font-weight:600;color:#fff;line-height:1.3">OEM Regional Director</div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6E9BF5">Apex MENA · OEM</div></div><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;color:#6E9BF5;background:rgba(45,91,255,.13);padding:4px 8px;">STRATEGIC</span></div>
+        <p style="font-size:13.5px;line-height:1.65;color:#8794A8;margin:0 0 18px">You approve decisions that cross six countries and six importers. The intelligence that drove the decision and the sign-off live in separate systems — or your inbox.</p>
+        <div style="font-size:13.5px;line-height:1.6;color:#D4DEEC;padding:13px 15px;background:#141A26;border-left:2px solid #2D5BFF">NOS gives you one surface: network state, pending approvals, and the signed record of every gate — without opening a second tool.</div>
+      </div>
+      <div style="background:#0F141E;padding:28px">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid #1A2030"><div style="width:36px;height:36px;background:#141A26;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;color:#8794A8;flex-shrink:0">FK</div><div style="flex:1"><div style="font-size:14px;font-weight:600;color:#fff;line-height:1.3">Importer Principal</div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#E8A020">Northern Star Motors</div></div><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;color:#E8A020;background:rgba(232,160,32,.13);padding:4px 8px;">OPERATIONAL</span></div>
+        <p style="font-size:13.5px;line-height:1.65;color:#8794A8;margin:0 0 18px">You're responsible for your retailers' compliance, your market's projects, and your capex against what HQ approved — but your view is filtered through reports you didn't write.</p>
+        <div style="font-size:13.5px;line-height:1.6;color:#D4DEEC;padding:13px 15px;background:#141A26;border-left:2px solid #E8A020">NOS scopes everything to your market: your retailers, your projects, your compliance gap — with actions, not just reports.</div>
+      </div>
+      <div style="background:#0F141E;padding:28px">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid #1A2030"><div style="width:36px;height:36px;background:#141A26;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;color:#8794A8;flex-shrink:0">AI</div><div style="flex:1"><div style="font-size:14px;font-weight:600;color:#fff;line-height:1.3">Importer Compliance Lead</div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#19BA82">Pearl Motor Group</div></div><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;color:#19BA82;background:rgba(25,186,130,.13);padding:4px 8px;">COMPLIANCE</span></div>
+        <p style="font-size:13.5px;line-height:1.65;color:#8794A8;margin:0 0 18px">You run self-audit cycles across a portfolio of retailers. Chasing submissions, triaging findings, and escalating capital-grade failures currently happens in email threads.</p>
+        <div style="font-size:13.5px;line-height:1.6;color:#D4DEEC;padding:13px 15px;background:#141A26;border-left:2px solid #19BA82">NOS runs the cycle for you: AI triages submissions, flags what needs human review, and escalates findings directly to a project — not an email.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ LIFECYCLE (light) ════════ -->
+<section id="lifecycle" data-screen-label="Lifecycle" style="background:#fff">
+  <div style="max-width:1180px;margin:0 auto;padding:96px 48px">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.14em;color:#2D5BFF;margin-bottom:26px">THE LIFECYCLE</div>
+    <h2 style="font-size:42px;line-height:1.1;letter-spacing:-.03em;font-weight:500;color:#14171D;margin:0 0 14px">Every facility is a physical building. NOS manages its entire life.</h2>
+    <p style="font-size:16px;line-height:1.6;color:#6B7280;max-width:560px;margin:0 0 32px">A facility is planned, then built as a project, then operates under standards, and audits keep it honest for the rest of its life. In that order.</p>
+    <div style="display:flex;gap:14px;align-items:flex-start;background:#F4F5F7;padding:18px 22px;margin-bottom:48px"><span style="flex-shrink:0;margin-top:1px;color:#525866;display:inline-flex"><svg width="18" height="18" viewBox="0 0 32 32" fill="currentColor"><path d="M17 6h2v2h-2zm0 6h2v2h-2zm0 6h2v2h-2zm-6-12h2v2h-2zm0 6h2v2h-2zm0 6h2v2h-2zm-6 6V4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v24h6v2H2v-2h3ZM7 4v24h14V4Z"></path><path d="M25 12h5v18h-5v-2h3V14h-3z"></path></svg></span><p style="font-size:14px;color:#5C6473;line-height:1.65;margin:0">The four modules aren't a random pile of features. They're the <b style="color:#14171D;font-weight:600">life stages of a dealership</b> — in order. A facility is <b style="color:#14171D;font-weight:600">planned</b>, then <b style="color:#14171D;font-weight:600">built as a project</b>, then it <b style="color:#14171D;font-weight:600">operates under standards</b>, and <b style="color:#14171D;font-weight:600">audits keep it honest</b> for the rest of its life. That sequence is the spine the whole product hangs on.</p></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div style="overflow:hidden;background:#fff;outline:1px solid #E4E6EB"><image-slot id="lc-planning" shape="rect" style="width:100%;height:280px;border-bottom:1px solid #E4E6EB" placeholder="Network map screenshot"></image-slot><div style="padding:22px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.08em;color:#2D5BFF;background:rgba(45,91,255,.1);padding:4px 8px;">PLANNING</span><span style="font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:600;color:#D6DAE2">01</span></div><div style="font-size:15px;font-weight:600;color:#14171D;margin-bottom:8px">Network Planning</div><p style="font-size:12.5px;line-height:1.6;color:#6B7280;margin:0 0 16px">Should we open a site here? Decide to add — or close. Coverage and market share move in real time as you model.</p><ul style="list-style:none;margin:0;padding:14px 0 0;border-top:1px solid #EEEFF2;display:flex;flex-direction:column;gap:7px"><li style="font-size:11.5px;color:#6B7280;line-height:1.5;display:flex;gap:7px"><span style="color:#C2C8D2">—</span>60-min drive-time coverage, HNWI-weighted</li><li style="font-size:11.5px;color:#6B7280;line-height:1.5;display:flex;gap:7px"><span style="color:#C2C8D2">—</span>Whitespace heat score (0–100) per cell</li><li style="font-size:11.5px;color:#6B7280;line-height:1.5;display:flex;gap:7px"><span style="color:#C2C8D2">—</span>OEM + importer co-sign before anything moves</li></ul></div></div>
+      <div style="overflow:hidden;background:#fff;outline:1px solid #E4E6EB"><image-slot id="lc-projects" shape="rect" style="width:100%;height:280px;border-bottom:1px solid #E4E6EB" placeholder="Project stage tracker"></image-slot><div style="padding:22px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.08em;color:#E8A020;background:rgba(232,160,32,.12);padding:4px 8px;">PROJECTS</span><span style="font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:600;color:#D6DAE2">02</span></div><div style="font-size:15px;font-weight:600;color:#14171D;margin-bottom:8px">Project Execution</div><p style="font-size:12.5px;line-height:1.6;color:#6B7280;margin:0 0 16px">An approved site becomes a project automatically, stamped with the right template. AI pre-reviews design packs before a human opens them.</p><ul style="list-style:none;margin:0;padding:14px 0 0;border-top:1px solid #EEEFF2;display:flex;flex-direction:column;gap:7px"><li style="font-size:11.5px;color:#6B7280;line-height:1.5;display:flex;gap:7px"><span style="color:#C2C8D2">—</span>Per-type lifecycles: 8 stages, 4, or 6</li><li style="font-size:11.5px;color:#6B7280;line-height:1.5;display:flex;gap:7px"><span style="color:#C2C8D2">—</span>AI design-pack pre-review against live standards</li><li style="font-size:11.5px;color:#6B7280;line-height:1.5;display:flex;gap:7px"><span style="color:#C2C8D2">—</span>Two-party signed gate to release construction</li></ul></div></div>
+      <div style="overflow:hidden;background:#fff;outline:1px solid #E4E6EB"><image-slot id="lc-standards" shape="rect" style="width:100%;height:280px;border-bottom:1px solid #E4E6EB" placeholder="Standards cascade"></image-slot><div style="padding:22px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.08em;color:#9B7FF0;background:rgba(155,127,240,.12);padding:4px 8px;">STANDARDS</span><span style="font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:600;color:#D6DAE2">03</span></div><div style="font-size:15px;font-weight:600;color:#14171D;margin-bottom:8px">Standards</div><p style="font-size:12.5px;line-height:1.6;color:#6B7280;margin:0 0 16px">The rulebook every facility must meet. HQ sends a PDF; NOS turns it into structured criteria that cascade to all 42 retailers in ninety seconds.</p><ul style="list-style:none;margin:0;padding:14px 0 0;border-top:1px solid #EEEFF2;display:flex;flex-direction:column;gap:7px"><li style="font-size:11.5px;color:#6B7280;line-height:1.5;display:flex;gap:7px"><span style="color:#C2C8D2">—</span>PDF ingestion → structured criteria extraction</li><li style="font-size:11.5px;color:#6B7280;line-height:1.5;display:flex;gap:7px"><span style="color:#C2C8D2">—</span>Network-wide cascade on publish (90 seconds)</li><li style="font-size:11.5px;color:#6B7280;line-height:1.5;display:flex;gap:7px"><span style="color:#C2C8D2">—</span>All audits pick up new criteria automatically</li></ul></div></div>
+      <div style="overflow:hidden;background:#fff;outline:1px solid #E4E6EB"><image-slot id="lc-audits" shape="rect" style="width:100%;height:280px;border-bottom:1px solid #E4E6EB" placeholder="Compliance heatmap"></image-slot><div style="padding:22px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.08em;color:#19BA82;background:rgba(25,186,130,.12);padding:4px 8px;">AUDITS</span><span style="font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:600;color:#D6DAE2">04</span></div><div style="font-size:15px;font-weight:600;color:#14171D;margin-bottom:8px">Audits</div><p style="font-size:12.5px;line-height:1.6;color:#6B7280;margin:0 0 16px">Inspect it on a schedule — on-site and self-reported. AI triages in seconds. Capital-grade findings escalate straight to a project.</p><ul style="list-style:none;margin:0;padding:14px 0 0;border-top:1px solid #EEEFF2;display:flex;flex-direction:column;gap:7px"><li style="font-size:11.5px;color:#6B7280;line-height:1.5;display:flex;gap:7px"><span style="color:#C2C8D2">—</span>AI photo comparison: this visit vs. last</li><li style="font-size:11.5px;color:#6B7280;line-height:1.5;display:flex;gap:7px"><span style="color:#C2C8D2">—</span>Self-audit triage with AI pre-screening</li><li style="font-size:11.5px;color:#6B7280;line-height:1.5;display:flex;gap:7px"><span style="color:#C2C8D2">—</span>Capital findings escalate straight to a project</li></ul></div></div>
+    </div>
+    <div style="margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:#EEF2FE;padding:22px 28px;flex-wrap:wrap">
+      <div><div style="font-size:15px;font-weight:600;color:#14171D">↻&nbsp;&nbsp;The loop closes itself.</div><div style="font-size:13px;color:#5C6473;margin-top:4px">A new standard re-evaluates the whole network. A failed audit spawns the project to fix it. A market shift reopens the plan.</div></div>
+      <a href="#seam" style="background:#2D5BFF;color:#fff;font-size:13px;font-weight:500;padding:12px 20px;white-space:nowrap">See one facility go all the way around →</a>
+    </div>
+  </div>
+</section>
+<!-- ════════ THE SEAM (dark) ════════ -->
+<section id="seam" data-screen-label="The seam" style="background:#0A0E17;border-top:1px solid #161C28">
+  <div style="max-width:1180px;margin:0 auto;padding:96px 48px">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.14em;color:#6E9BF5;margin-bottom:26px">HOW IT ALL CONNECTS</div>
+    <h2 style="font-size:42px;line-height:1.1;letter-spacing:-.03em;font-weight:500;color:#fff;margin:0 0 14px">The modules react to each other in real time. That connection is the product.</h2>
+    <p style="font-size:16px;line-height:1.6;color:#94A1B6;max-width:560px;margin:0 0 44px">It's not a straight line — it's a loop. And there are two specific routes the loop takes, depending on what the audit finds.</p>
+    <div style="background:#0F141E;overflow:hidden">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid #1A2030;gap:16px"><div><div style="font-size:13px;font-weight:600;color:#fff;margin-bottom:3px">Event trace · screen recording</div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#8794A8">HQ publishes Apex Retail Standards v4.0 — EV-readiness additions — full cascade</div></div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;color:#9B7FF0;background:rgba(155,127,240,.12);border:1px solid rgba(155,127,240,.25);padding:6px 12px;flex-shrink:0">v3.4 → v4.0 · PUBLISH</div></div>
+      <div style="padding:20px;border-bottom:1px solid #1A2030"><image-slot id="seam-rec" shape="rounded" radius="0" style="width:100%;aspect-ratio:16/9;height:auto;" placeholder="Drop cascade screen recording · 16:9 loop"></image-slot></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:16px 24px;border-bottom:1px solid #1A2030;gap:10px">
+        <div style="display:flex;align-items:center;gap:9px"><span style="width:7px;height:7px;background:#9B7FF0;animation:nosBlink 2.4s ease-in-out infinite"></span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.08em;color:#fff">STANDARDIZE</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;color:#9B7FF0;background:rgba(155,127,240,.12);padding:3px 8px;">v4.0 PUBLISHED</span></div>
+        <span style="color:#3E4A60;font-size:13px">→</span>
+        <div style="display:flex;align-items:center;gap:9px"><span style="width:7px;height:7px;background:#19BA82;animation:nosBlink 2.4s ease-in-out .6s infinite"></span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.08em;color:#fff">AUDITS</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;color:#E5484D;background:rgba(229,72,77,.12);padding:3px 8px;">14 NEW FAILURES</span></div>
+        <span style="color:#3E4A60;font-size:13px">→</span>
+        <div style="display:flex;align-items:center;gap:9px"><span style="width:7px;height:7px;background:#E8A020;animation:nosBlink 2.4s ease-in-out 1.2s infinite"></span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.08em;color:#fff">PROJECTS</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;color:#E8A020;background:rgba(232,160,32,.12);padding:3px 8px;">8 SPAWNED</span></div>
+        <span style="color:#3E4A60;font-size:13px">→</span>
+        <div style="display:flex;align-items:center;gap:9px"><span style="width:7px;height:7px;background:#2D5BFF;animation:nosBlink 2.4s ease-in-out 1.8s infinite"></span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.08em;color:#fff">PLANNING</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;color:#6E9BF5;background:rgba(45,91,255,.13);padding:3px 8px;">COVERAGE UPDATED</span></div>
+      </div>
+      <div style="padding:16px 24px;border-bottom:1px solid #1A2030;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.1em;color:#fff">TWO FEEDBACK ROUTES — BOTH RUN AUTOMATICALLY</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr">
+        <div style="padding:24px;border-right:1px solid #1A2030"><div style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.08em;color:#fff;margin-bottom:18px">LOOP A · AUDIT FAILURE → CAPEX PROJECT</div><div style="display:flex;align-items:center;gap:14px;margin-bottom:18px"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;color:#19BA82;background:rgba(25,186,130,.12);padding:5px 9px;">AUDITS</span><div style="flex:1;text-align:center"><div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#5A667C;line-height:1.45;margin-bottom:5px">finding: EV_READY below threshold · capital-grade</div><div style="height:1px;background:#232C3C;position:relative"><span style="position:absolute;right:-4px;top:-8px;color:#3E4A60;font-size:11px">→</span></div></div><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;color:#E8A020;background:rgba(232,160,32,.12);padding:5px 9px;">PROJECTS</span></div><p style="font-size:13px;line-height:1.6;color:#8794A8;margin:0;padding-top:16px;border-top:1px solid #1A2030">EV conversion project created automatically with 6-stage template. Two-party sign-off requested. The full context of the audit finding travels with the project.</p></div>
+        <div style="padding:24px"><div style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.08em;color:#fff;margin-bottom:18px">LOOP B · CHRONICALLY WEAK SITE → CLOSURE CANDIDATE</div><div style="display:flex;align-items:center;gap:14px;margin-bottom:18px"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;color:#19BA82;background:rgba(25,186,130,.12);padding:5px 9px;">AUDITS</span><div style="flex:1;text-align:center"><div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#5A667C;line-height:1.45;margin-bottom:5px">3 consecutive cycles below 60% · remediation stalled</div><div style="height:1px;background:#232C3C;position:relative"><span style="position:absolute;right:-4px;top:-8px;color:#3E4A60;font-size:11px">→</span></div></div><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;color:#6E9BF5;background:rgba(45,91,255,.13);padding:5px 9px;">PLANNING</span></div><p style="font-size:13px;line-height:1.6;color:#8794A8;margin:0;padding-top:16px;border-top:1px solid #1A2030">Site flagged as closure candidate in Network Planning. Five-year opex saving calculated net of decommission cost. OEM + importer co-sign required before anything moves.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ AI (light) ════════ -->
+<section id="ai" data-screen-label="AI" style="background-color: #F4F5F7">
+  <div style="max-width:1180px;margin:0 auto;padding:96px 48px">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.14em;color:#2D5BFF;margin-bottom:26px">AI ACROSS THE LIFECYCLE</div>
+    <h2 style="font-size:42px;line-height:1.1;letter-spacing:-.03em;font-weight:500;color:#14171D;margin:0 0 14px">AI inside every stage. Structured results, not generated text.</h2>
+    <p style="font-size:16px;line-height:1.6;color:#6B7280;max-width:560px;margin:0 0 48px">Not a chat assistant bolted onto an enterprise tool — AI embedded at four decision points where it removes the most friction.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div style="overflow:hidden;background:#fff"><image-slot id="ai-1" shape="rect" style="width:100%;aspect-ratio:16/9;height:auto;border-bottom:1px solid #E4E6EB" placeholder="Gap-list populating · GIF"></image-slot><div style="padding:24px"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.06em;color:#E8A020;background:rgba(232,160,32,.12);padding:4px 8px;">PROJECTS</span><div style="font-size:16px;font-weight:600;color:#14171D;margin:14px 0 8px">Design Pack Pre-Review</div><p style="font-size:13.5px;line-height:1.6;color:#6B7280;margin:0 0 16px">Before a reviewer opens a design pack, AI checks it against the live standards version — flagging gaps and non-conformances by category.</p><div style="background:#F4F5F7;padding:12px 14px"><div style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.1em;color:#9AA0AC;margin-bottom:4px">RETURNS TO REVIEWER</div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B7280;line-height:1.6">Gap list by category · Conformance score · Ready / Resubmit verdict</div></div></div></div>
+      <div style="overflow:hidden;background:#fff"><image-slot id="ai-2" shape="rect" style="width:100%;aspect-ratio:16/9;height:auto;border-bottom:1px solid #E4E6EB" placeholder="Triage queue resolving · GIF"></image-slot><div style="padding:24px"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.06em;color:#19BA82;background:rgba(25,186,130,.12);padding:4px 8px;">AUDITS</span><div style="font-size:16px;font-weight:600;color:#14171D;margin:14px 0 8px">Self-Audit Triage</div><p style="font-size:13.5px;line-height:1.6;color:#6B7280;margin:0 0 16px">AI processes a batch of self-audit submissions in seconds: clearing straightforward passes, flagging borderline items for human review.</p><div style="background:#F4F5F7;padding:12px 14px"><div style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.1em;color:#9AA0AC;margin-bottom:4px">RETURNS TO COMPLIANCE LEAD</div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B7280;line-height:1.6">Per-item verdict · Rationale for each flag · Recommended decision</div></div></div></div>
+      <div style="overflow:hidden;background:#fff"><image-slot id="ai-3" shape="rect" style="width:100%;aspect-ratio:16/9;height:auto;border-bottom:1px solid #E4E6EB" placeholder="Photo diff overlay · GIF"></image-slot><div style="padding:24px"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.06em;color:#19BA82;background:rgba(25,186,130,.12);padding:4px 8px;">AUDITS</span><div style="font-size:16px;font-weight:600;color:#14171D;margin:14px 0 8px">Photo-to-Photo Comparison</div><p style="font-size:13.5px;line-height:1.6;color:#6B7280;margin:0 0 16px">AI compares this visit's photos to the previous audit's, surfacing changes a reviewer might miss across hundreds of images.</p><div style="background:#F4F5F7;padding:12px 14px"><div style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.1em;color:#9AA0AC;margin-bottom:4px">RETURNS TO AUDITOR</div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B7280;line-height:1.6">Diff summary by criterion · New failures since last visit · Improvements confirmed</div></div></div></div>
+      <div style="overflow:hidden;background:#fff"><image-slot id="ai-4" shape="rect" style="width:100%;aspect-ratio:16/9;height:auto;border-bottom:1px solid #E4E6EB" placeholder="PDF parsing to criteria · GIF"></image-slot><div style="padding:24px"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.06em;color:#9B7FF0;background:rgba(155,127,240,.12);padding:4px 8px;">STANDARDS</span><div style="font-size:16px;font-weight:600;color:#14171D;margin:14px 0 8px">Standards PDF Ingestion</div><p style="font-size:13.5px;line-height:1.6;color:#6B7280;margin:0 0 16px">AI parses the PDF, extracts criteria into structured data, and flags ambiguities for human confirmation before cascade.</p><div style="background:#F4F5F7;padding:12px 14px"><div style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.1em;color:#9AA0AC;margin-bottom:4px">RETURNS TO OEM STANDARDS LEAD</div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B7280;line-height:1.6">Extracted criteria list · Delta vs. prior version · Ambiguities requiring human call</div></div></div></div>
+    </div>
+  </div>
+</section>
+<!-- ════════ OUTCOMES (dark band) ════════ -->
+<section id="outcomes" data-screen-label="Outcomes" style="background:#0A0E17;border-top:1px solid #161C28;border-bottom:1px solid #161C28">
+  <div style="max-width:1180px;margin:0 auto;padding:0 48px;display:grid;grid-template-columns:repeat(5,1fr)">
+    <div style="padding:48px 24px 48px 0;text-align:left;border-right:1px solid #161C28"><div style="font-family:'IBM Plex Mono',monospace;font-size:34px;font-weight:600;letter-spacing:-.03em;color:#6E9BF5;line-height:1;margin-bottom:12px">90s</div><div style="font-size:13px;color:#C3CEDF;line-height:1.45;margin-bottom:6px">Standards cascade to all retailers</div><div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#5A667C">vs. 4–6 weeks manually</div></div>
+    <div style="padding:48px 24px;text-align:left;border-right:1px solid #161C28"><div style="font-family:'IBM Plex Mono',monospace;font-size:34px;font-weight:600;letter-spacing:-.03em;color:#19BA82;line-height:1;margin-bottom:12px">6–8w</div><div style="font-size:13px;color:#C3CEDF;line-height:1.45;margin-bottom:6px">Single-market pilot live from signed scope</div><div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#5A667C">2 engineers + 1 data lead</div></div>
+    <div style="padding:48px 24px;text-align:left;border-right:1px solid #161C28"><div style="font-family:'IBM Plex Mono',monospace;font-size:34px;font-weight:600;letter-spacing:-.03em;color:#E8A020;line-height:1;margin-bottom:12px">4→1</div><div style="font-size:13px;color:#C3CEDF;line-height:1.45;margin-bottom:6px">Disconnected tools replaced</div><div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#5A667C">Excel · SAP · PDF · Clipboard</div></div>
+    <div style="padding:48px 24px;text-align:left;border-right:1px solid #161C28"><div style="font-family:'IBM Plex Mono',monospace;font-size:34px;font-weight:600;letter-spacing:-.03em;color:#9B7FF0;line-height:1;margin-bottom:12px">42</div><div style="font-size:13px;color:#C3CEDF;line-height:1.45;margin-bottom:6px">Retailers updated in a single publish</div><div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#5A667C">6 importers · 6 countries</div></div>
+    <div style="padding:48px 0 48px 24px;text-align:left"><div style="font-family:'IBM Plex Mono',monospace;font-size:34px;font-weight:600;letter-spacing:-.03em;color:#fff;line-height:1;margin-bottom:12px">0</div><div style="font-size:13px;color:#C3CEDF;line-height:1.45;margin-bottom:6px">Audit findings that sit on a list</div><div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#5A667C">capital findings escalate automatically</div></div>
+  </div>
+</section>
+
+<!-- ════════ DIFFERENTIATORS (light) ════════ -->
+<section id="diff" data-screen-label="Why NOS" style="background-color: #F4F5F7">
+  <div style="max-width:1180px;margin:0 auto;padding:96px 48px">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.14em;color:#2D5BFF;margin-bottom:26px">WHY THIS BEATS STITCHED-TOGETHER TOOLS</div>
+    <h2 style="font-size:42px;line-height:1.1;letter-spacing:-.03em;font-weight:500;color:#14171D;margin:0 0 48px;max-width:680px">What you'd otherwise stitch together — and why it doesn't hold.</h2>
+    <div style="overflow:hidden;background:#fff">
+      <div style="display:grid;grid-template-columns:1fr 1fr;background:#F4F5F7;border-bottom:1px solid #E4E6EB"><div style="padding: 14px 24px; font-family: 'IBM Plex Mono',monospace; font-size: 10px; font-weight: 700; letter-spacing: .1em; color: #9AA0AC; border-right: 1px solid #E4E6EB; background-color: #EEF2FE">WITHOUT NOS</div><div style="padding: 14px 24px; font-family: 'IBM Plex Mono',monospace; font-size: 10px; font-weight: 700; letter-spacing: .1em; color: #2D5BFF; background-color: #EEF2FE">WITH NOS</div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;background:#fff;border-bottom:1px solid #EEEFF2"><div style="padding:18px 24px;font-size:13.5px;color:#6B7280;line-height:1.55;border-right:1px solid #E4E6EB">Four tools — Excel, SAP, a PDF, a clipboard — each owning one stage</div><div style="padding:18px 24px;font-size:13.5px;color:#14171D;font-weight:500;line-height:1.55">One platform that owns the whole facility lifecycle</div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;background:#fff;border-bottom:1px solid #EEEFF2"><div style="padding:18px 24px;font-size:13.5px;color:#6B7280;line-height:1.55;border-right:1px solid #E4E6EB">Dashboards that report on the network</div><div style="padding:18px 24px;font-size:13.5px;color:#14171D;font-weight:500;line-height:1.55">A workflow that moves the facility through its life</div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;background:#fff;border-bottom:1px solid #EEEFF2"><div style="padding:18px 24px;font-size:13.5px;color:#6B7280;line-height:1.55;border-right:1px solid #E4E6EB">A chat assistant bolted onto an enterprise tool</div><div style="padding:18px 24px;font-size:13.5px;color:#14171D;font-weight:500;line-height:1.55">AI inside every stage, returning structured results</div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;background:#fff;border-bottom:1px solid #EEEFF2"><div style="padding:18px 24px;font-size:13.5px;color:#6B7280;line-height:1.55;border-right:1px solid #E4E6EB">DocuSign plus a spreadsheet log</div><div style="padding:18px 24px;font-size:13.5px;color:#14171D;font-weight:500;line-height:1.55">Multi-party PAdES signatures, audit-trailed, at every gate</div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;background:#fff;border-bottom:1px solid #EEEFF2"><div style="padding:18px 24px;font-size:13.5px;color:#6B7280;line-height:1.55;border-right:1px solid #E4E6EB">Generic project tools forcing one template on every job</div><div style="padding:18px 24px;font-size:13.5px;color:#14171D;font-weight:500;line-height:1.55">Per-type lifecycles — a closure isn't a greenfield isn't an EV conversion</div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;background:#fff"><div style="padding:18px 24px;font-size:13.5px;color:#6B7280;line-height:1.55;border-right:1px solid #E4E6EB">Standards as PDFs and audits on clipboards, disconnected</div><div style="padding:18px 24px;font-size:13.5px;color:#14171D;font-weight:500;line-height:1.55">Standards as data that drive the audits — findings that become projects</div></div>
+    </div>
+  </div>
+</section>
+<!-- ════════ GOVERNANCE (dark) ════════ -->
+<section id="gov" data-screen-label="Governance" style="background:#0A0E17;border-top:1px solid #161C28">
+  <div style="max-width:1180px;margin:0 auto;padding:96px 48px">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.14em;color:#6E9BF5;margin-bottom:26px">GOVERNANCE</div>
+    <div style="display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:start">
+      <div>
+        <h2 style="font-size:36px;line-height:1.15;letter-spacing:-.03em;font-weight:500;color:#fff;margin:0 0 24px">Built for networks where every stage crosses two signing authorities.</h2>
+        <p style="font-size:15px;line-height:1.7;color:#94A1B6;margin:0 0 16px">You set the standard. The importer owns the market. Without a structured signing chain, one party acts unilaterally — an OEM approves a site the importer hasn't committed to, or a compliance finding gets lost in the handoff.</p>
+        <p style="font-size:15px;line-height:1.7;color:#94A1B6;margin:0 0 16px">Role-switching, scope-filtered access, two-party PAdES signatures, and a full audit trail are core to NOS — used the same way at every stage of the lifecycle.</p>
+        <p style="font-size:15px;line-height:1.7;color:#fff;margin:0;font-weight:500">One signing investment, used across the entire lifecycle.</p>
+      </div>
+      <div style="background:#0F141E;overflow:hidden">
+        <div style="padding:14px 20px;border-bottom:1px solid #1A2030;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.08em;color:#8794A8">SIGNING CHAIN · APEX MENA NETWORK</div>
+        <div style="display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid #161C28"><div style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;color:#5A667C;width:118px;flex-shrink:0">SITE APPROVAL</div><div style="display:flex;gap:6px;flex:1;flex-wrap:wrap"><span style="display:inline-flex;align-items:center;gap:5px;padding:4px 9px;background:#0A0E17;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;color:#8794A8"><span style="width:5px;height:5px;background:#2D5BFF"></span>OEM Regional Director</span><span style="display:inline-flex;align-items:center;gap:5px;padding:4px 9px;background:#0A0E17;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;color:#8794A8"><span style="width:5px;height:5px;background:#E8A020"></span>Importer Principal</span></div><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;color:#19BA82;background:rgba(25,186,130,.12);padding:3px 8px;">REQUIRED</span></div>
+        <div style="display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid #161C28"><div style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;color:#5A667C;width:118px;flex-shrink:0">DESIGN RELEASE</div><div style="display:flex;gap:6px;flex:1;flex-wrap:wrap"><span style="display:inline-flex;align-items:center;gap:5px;padding:4px 9px;background:#0A0E17;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;color:#8794A8"><span style="width:5px;height:5px;background:#2D5BFF"></span>OEM Design Lead</span><span style="display:inline-flex;align-items:center;gap:5px;padding:4px 9px;background:#0A0E17;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;color:#8794A8"><span style="width:5px;height:5px;background:#E8A020"></span>Importer Principal</span></div><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;color:#19BA82;background:rgba(25,186,130,.12);padding:3px 8px;">REQUIRED</span></div>
+        <div style="display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid #161C28"><div style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;color:#5A667C;width:118px;flex-shrink:0">STD. PUBLISH</div><div style="display:flex;gap:6px;flex:1;flex-wrap:wrap"><span style="display:inline-flex;align-items:center;gap:5px;padding:4px 9px;background:#0A0E17;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;color:#8794A8"><span style="width:5px;height:5px;background:#2D5BFF"></span>OEM Standards Lead</span></div><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;color:#6E9BF5;background:rgba(45,91,255,.13);padding:3px 8px;">OEM ONLY</span></div>
+        <div style="display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid #161C28"><div style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;color:#5A667C;width:118px;flex-shrink:0">AUDIT CLOSE</div><div style="display:flex;gap:6px;flex:1;flex-wrap:wrap"><span style="display:inline-flex;align-items:center;gap:5px;padding:4px 9px;background:#0A0E17;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;color:#8794A8"><span style="width:5px;height:5px;background:#2D5BFF"></span>OEM Audit Manager</span><span style="display:inline-flex;align-items:center;gap:5px;padding:4px 9px;background:#0A0E17;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;color:#8794A8"><span style="width:5px;height:5px;background:#19BA82"></span>Importer Compliance Lead</span></div><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;color:#19BA82;background:rgba(25,186,130,.12);padding:3px 8px;">REQUIRED</span></div>
+        <div style="display:flex;align-items:center;gap:14px;padding:14px 20px"><div style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;color:#5A667C;width:118px;flex-shrink:0">DEVIATION</div><div style="display:flex;gap:6px;flex:1;flex-wrap:wrap"><span style="display:inline-flex;align-items:center;gap:5px;padding:4px 9px;background:#0A0E17;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;color:#8794A8"><span style="width:5px;height:5px;background:#2D5BFF"></span>OEM Regional Director</span></div><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;color:#E8A020;background:rgba(232,160,32,.12);padding:3px 8px;">OEM + EXPIRY</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ GETTING LIVE (light) ════════ -->
+<section id="live" data-screen-label="Getting live" style="background:#F4F5F7">
+  <div style="max-width:1180px;margin:0 auto;padding:96px 48px">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.14em;color:#2D5BFF;margin-bottom:26px">GETTING LIVE</div>
+    <h2 style="font-size:42px;line-height:1.1;letter-spacing:-.03em;font-weight:500;color:#14171D;margin:0 0 14px">Live on your network in 6–8 weeks from signed scope.</h2>
+    <p style="font-size:16px;line-height:1.6;color:#6B7280;max-width:560px;margin:0 0 48px">Scoped integration, not a research project. Start with planning, or start with standards-and-audit, and add stages as trust builds.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start">
+      <div style="background:#fff;overflow:hidden">
+        <div style="padding:14px 20px;border-bottom:1px solid #EEEFF2;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.08em;color:#9AA0AC">SINGLE-MARKET PILOT · WEEK BY WEEK</div>
+        <div style="display:flex;align-items:flex-start;gap:14px;padding:16px 20px;border-bottom:1px solid #EEEFF2"><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;color:#2D5BFF;width:54px;flex-shrink:0;padding-top:2px">Wk 1–2</div><div style="flex:1"><div style="font-size:14px;font-weight:600;color:#14171D;margin-bottom:3px">Data scoping</div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#9AA0AC;line-height:1.5">DMS export · standards loaded · signing chain mapped</div></div><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;color:#6E9BF5;background:rgba(45,91,255,.1);padding:3px 8px;">SETUP</span></div>
+        <div style="display:flex;align-items:flex-start;gap:14px;padding:16px 20px;border-bottom:1px solid #EEEFF2"><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;color:#2D5BFF;width:54px;flex-shrink:0;padding-top:2px">Wk 3–4</div><div style="flex:1"><div style="font-size:14px;font-weight:600;color:#14171D;margin-bottom:3px">Market volume feed + retailer profiles</div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#9AA0AC;line-height:1.5">Coverage model running · compliance baselines set</div></div><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;color:#6E9BF5;background:rgba(45,91,255,.1);padding:3px 8px;">INTEGRATION</span></div>
+        <div style="display:flex;align-items:flex-start;gap:14px;padding:16px 20px;border-bottom:1px solid #EEEFF2"><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;color:#2D5BFF;width:54px;flex-shrink:0;padding-top:2px">Wk 5–6</div><div style="flex:1"><div style="font-size:14px;font-weight:600;color:#14171D;margin-bottom:3px">Pilot run with your team</div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#9AA0AC;line-height:1.5">One audit cycle end-to-end · signing chain tested</div></div><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;color:#E8A020;background:rgba(232,160,32,.12);padding:3px 8px;">PILOT</span></div>
+        <div style="display:flex;align-items:flex-start;gap:14px;padding:16px 20px"><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;color:#2D5BFF;width:54px;flex-shrink:0;padding-top:2px">Wk 7–8</div><div style="flex:1"><div style="font-size:14px;font-weight:600;color:#14171D;margin-bottom:3px">Live on your market</div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#9AA0AC;line-height:1.5">Full access · stages added as trust builds</div></div><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;color:#19BA82;background:rgba(25,186,130,.12);padding:3px 8px;">LIVE</span></div>
+      </div>
+      <div style="display: grid; gap: 0">
+        <div style="font-family: 'IBM Plex Mono',monospace; font-size: 10px; font-weight: 700; letter-spacing: .08em; color: #9AA0AC; margin-bottom: 14px; height: 42px; padding-top: 14px; padding-bottom: 14px; padding-left: 20px; padding-right: 20px; background-color: #FFFFFF">WHAT YOU BRING</div>
+        <div style="display:flex;align-items:flex-start;gap:12px;padding:14px 16px;background:#fff"><div style="width:30px;height:30px;background:#F4F5F7;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#525866"><svg width="18" height="18" viewBox="0 0 32 32" fill="currentColor"><path d="M25 5H16.83L14.41 2.59A2 2 0 0 0 13 2H7a2 2 0 0 0-2 2v6h2V4h6l2.41 2.41A2 2 0 0 0 16.83 7H25v18H5V16H3v9a2 2 0 0 0 2 2h20a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Z"></path><path d="M2 20h9v-2H2.41L6 14.41 4.59 13 0 17.59V12H-2v8a2 2 0 0 0 2 2Z" transform="translate(2 0)"></path></svg></div><div><div style="font-size:13.5px;font-weight:600;color:#14171D;margin-bottom:2px">DMS export</div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#9AA0AC">Retailer list, formats, locations, UIO data</div></div></div>
+        <div style="display:flex;align-items:flex-start;gap:12px;padding:14px 16px;background:#fff"><div style="width:30px;height:30px;background:#F4F5F7;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#525866"><svg width="18" height="18" viewBox="0 0 32 32" fill="currentColor"><path d="M25.7 9.3l-7-7A.908.908 0 0 0 18 2H8a2.006 2.006 0 0 0-2 2v24a2.006 2.006 0 0 0 2 2h16a2.006 2.006 0 0 0 2-2V10a.914.914 0 0 0-.3-.7ZM18 4.4l5.6 5.6H18ZM24 28H8V4h8v6a2.006 2.006 0 0 0 2 2h6Z"></path></svg></div><div><div style="font-size:13.5px;font-weight:600;color:#14171D;margin-bottom:2px">Standards PDF</div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#9AA0AC">Your current retail standards document</div></div></div>
+        <div style="display:flex;align-items:flex-start;gap:12px;padding:14px 16px;background:#fff"><div style="width:30px;height:30px;background:#F4F5F7;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#525866"><svg width="18" height="18" viewBox="0 0 32 32" fill="currentColor"><path d="M27 6h-6a1 1 0 0 0-1 1v6h-4V9a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v4H4a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h23a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1ZM5 15h3v11H5Zm5-5h4v16h-4Zm10-2h4v18h-4Z"></path></svg></div><div><div style="font-size:13.5px;font-weight:600;color:#14171D;margin-bottom:2px">Market volume feed</div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#9AA0AC">Registration or sales data by geography</div></div></div>
+        <div style="display:flex;align-items:flex-start;gap:12px;padding:14px 16px;background:#fff"><div style="width:30px;height:30px;background:#F4F5F7;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#525866"><svg width="18" height="18" viewBox="0 0 32 32" fill="currentColor"><path d="M24 14h-1v-3a7 7 0 0 0-14 0v3h-1a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V16a2 2 0 0 0-2-2Zm-13-3a5 5 0 0 1 10 0v3H11ZM24 28H8V16h16Z"></path><path d="M15 21.72V24h2v-2.28a2 2 0 1 0-2 0Z"></path></svg></div><div><div style="font-size:13.5px;font-weight:600;color:#14171D;margin-bottom:2px">Signing chain</div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#9AA0AC">Named roles and authorities per gate</div></div></div>
+        <div style="display:flex;align-items:flex-start;gap:12px;padding:14px 16px;background:#fff;"><div style="width:30px;height:30px;background:#F4F5F7;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#525866"><svg width="18" height="18" viewBox="0 0 32 32" fill="currentColor"><path d="M24 23v-2a5 5 0 0 0-5-5h-6a5 5 0 0 0-5 5v2h2v-2a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v2ZM16 14a5 5 0 1 1 5-5 5 5 0 0 1-5 5Zm0-8a3 3 0 1 0 3 3 3 3 0 0 0-3-3Z"></path></svg></div><div><div style="font-size:13.5px;font-weight:600;color:#14171D;margin-bottom:2px">Two contacts</div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#9AA0AC">A network analyst + an IT contact on your side</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ════════ DEMO PREVIEW (dark) ════════ -->
+<section id="demo" data-screen-label="Demo preview" style="background:#0A0E17;border-top:1px solid #161C28">
+  <div style="max-width:1180px;margin:0 auto;padding:96px 48px">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.14em;color:#6E9BF5;margin-bottom:26px">WHAT YOU'LL SEE</div>
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:48px;flex-wrap:wrap">
+      <div><h2 style="font-size:42px;line-height:1.1;letter-spacing:-.03em;font-weight:500;color:#fff;margin:0 0 12px">22 minutes. One regional network, end to end.</h2><p style="font-size:16px;line-height:1.6;color:#94A1B6;margin:0">Live on a reference network. Then mapped to yours.</p></div>
+      <div style="text-align:right;flex-shrink:0"><div style="font-family:'IBM Plex Mono',monospace;font-size:30px;font-weight:600;color:#6E9BF5;letter-spacing:-.03em">22 min</div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#8794A8">No prep needed</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div style="background:#0F141E;overflow:hidden"><div style="padding:18px"><div style="display:flex;align-items:center;gap:11px;margin-bottom:10px"><div style="width:24px;height:24px;background:#0A0E17;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;color:#8794A8;flex-shrink:0">1</div><div style="font-size:14px;font-weight:600;color:#fff;flex:1;line-height:1.35">Standards update cascades across 42 retailers</div><div style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;color:#5A667C;flex-shrink:0">MIN 1–6</div></div><p style="font-size: 13px; line-height: 1.6; color: #8794A8; margin: 0; position: relative; left: 36px; width: 460px">HQ uploads v4.0. One publish. Heatmap updates in real time across the full network.</p></div></div>
+      <div style="background:#0F141E;overflow:hidden"><div style="padding:18px"><div style="display:flex;align-items:center;gap:11px;margin-bottom:10px"><div style="width:24px;height:24px;background:#0A0E17;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;color:#8794A8;flex-shrink:0">2</div><div style="font-size:14px;font-weight:600;color:#fff;flex:1;line-height:1.35">Audit catches the new failure — AI fires</div><div style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;color:#5A667C;flex-shrink:0">MIN 7–12</div></div><p style="font-size: 13px; line-height: 1.6; color: #8794A8; margin: 0; position: relative; left: 36px; width: 460px">AI triages the batch in seconds. One capital-grade finding. Watch it escalate.</p></div></div>
+      <div style="background:#0F141E;overflow:hidden"><div style="padding:18px"><div style="display:flex;align-items:center;gap:11px;margin-bottom:10px"><div style="width:24px;height:24px;background:#0A0E17;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;color:#8794A8;flex-shrink:0">3</div><div style="font-size:14px;font-weight:600;color:#fff;flex:1;line-height:1.35">The finding becomes a project — automatically</div><div style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;color:#5A667C;flex-shrink:0">MIN 13–17</div></div><p style="font-size: 13px; line-height: 1.6; color: #8794A8; margin: 0; position: relative; width: 460px; left: 36px">Capital finding routes to a new project with the right template. Full audit context travels with it.</p></div></div>
+      <div style="background:#0F141E;overflow:hidden"><div style="padding:18px"><div style="display:flex;align-items:center;gap:11px;margin-bottom:10px"><div style="width:24px;height:24px;background:#0A0E17;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;color:#8794A8;flex-shrink:0">4</div><div style="font-size:14px;font-weight:600;color:#fff;flex:1;line-height:1.35">A fresh site — planned, modelled, co-signed</div><div style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;color:#5A667C;flex-shrink:0">MIN 18–22</div></div><p style="font-size: 13px; line-height: 1.6; color: #8794A8; margin: 0; position: relative; left: 36px; width: 460px">Eastern Province whitespace. Drop the candidate. OEM and importer sign. Site enters the queue.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ FINAL CTA (blue) ════════ -->
+<section id="cta" data-screen-label="Final CTA" style="background:#2D5BFF">
+  <div style="max-width:1180px;margin:0 auto;padding:108px 48px;text-align:center">
+    <div style="display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.13em;color:rgba(255,255,255,.85);margin-bottom:28px"><span style="width:6px;height:6px;background:#fff"></span>WATCH ONE FACILITY TRAVEL THE FULL LIFECYCLE</div>
+    <h2 style="font-size:64px;line-height:1.04;letter-spacing:-.04em;font-weight:600;color:#fff;margin:0 0 20px">Book a demo</h2>
+    <p style="font-size:17px;line-height:1.6;color:rgba(255,255,255,.85);max-width:520px;margin:0 auto 38px">22 minutes. A live regional network end to end: standards, audit, project, plan — with real AI firing at every stage. No prep needed.</p>
+    <a href="#cta" style="display:inline-flex;align-items:center;gap:9px;background:#fff;color:#2D5BFF;font-size:16px;font-weight:600;padding:16px 30px;">Book a demo →</a>
+    <div style="margin-top:22px;font-size:13px;color:rgba(255,255,255,.7)">Prefer to start small? <a href="#live" style="color:#fff;text-decoration:underline;text-underline-offset:3px">Reach out via email</a></div>
+  </div>
+</section>
+
+<!-- ════════ FOOTER ════════ -->
+<footer style="background:#070A10">
+  <div style="max-width:1180px;margin:0 auto;padding:40px 48px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px">
+    <div><div style="font-size:18px;font-weight:700;letter-spacing:.03em;color:#fff;margin-bottom:4px">NOS</div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5A667C">Facility Lifecycle Platform · by Bracketworks · © 2026</div></div>
+    <div style="display:flex;gap:24px"><a href="#hero" style="font-size:12px;color:#5A667C">Privacy</a><a href="#hero" style="font-size:12px;color:#5A667C">Terms</a><a href="#hero" style="font-size:12px;color:#5A667C">Contact</a></div>
+  </div>
+</footer></x-dc>
+<script>
+(async () => {
+  if (!document.title || !document.title.trim()) document.title = "NOS Landing Page";
+  // Prepend so page-supplied @page / break rules (deck-stage's margin:0,
+  // author CSS) keep source-order precedence over the baseline.
+  const baseCss = document.createElement('style');
+  baseCss.textContent = "@media print {\n  figure, table { break-inside: avoid; }\n  *, *::before, *::after {\n    print-color-adjust: exact; -webkit-print-color-adjust: exact;\n    backdrop-filter: none !important; -webkit-backdrop-filter: none !important;\n    animation-delay: -99s !important; animation-duration: .001s !important;\n    animation-iteration-count: 1 !important; animation-fill-mode: both !important;\n    animation-play-state: running !important; transition-duration: 0s !important;\n  }\n}";
+  document.head.prepend(baseCss);
+  if (document.readyState === 'loading') {
+    await new Promise((r) => document.addEventListener('DOMContentLoaded', r, { once: true }));
+  }
+  let ds = document.querySelector('deck-stage');
+  // whenDefined never resolves when nothing registers the element, so only
+  // await it when a <deck-stage> tag exists (and race a timeout regardless).
+  if (ds && !customElements.get('deck-stage')) {
+    try {
+      await Promise.race([
+        customElements.whenDefined('deck-stage'),
+        new Promise((r) => setTimeout(r, 3000)),
+      ]);
+    } catch (e) {}
+    ds = document.querySelector('deck-stage');
+  }
+  // dc-runtime assigns window.DCLogic at init and mounts into #dc-root on
+  // DOMContentLoaded; settle on that subtree so React has rendered before
+  // print(). Non-DC pages fall through to weighing body.
+  const isDc = !ds && 'DCLogic' in window;
+  const settleRoot = ds || (isDc ? document.getElementById('dc-root') : null) || document.body;
+  if (settleRoot) {
+    // Weigh only content children — skip script/style/template so inline
+    // Babel/CSS doesn't register as stable "content" before the framework
+    // has mounted anything.
+    const MEDIA = 'img,svg,canvas,video,picture,iframe,embed,object';
+    const weigh = () => {
+      let text = 0, media = 0;
+      for (const c of settleRoot.children) {
+        const t = c.tagName;
+        if (t === 'SCRIPT' || t === 'STYLE' || t === 'TEMPLATE') continue;
+        text += (c.textContent || '').trim().length;
+        media += c.querySelectorAll(MEDIA).length + (c.matches(MEDIA) ? 1 : 0);
+      }
+      return text + media * 100;
+    };
+    // "Non-zero and stable" alone is not sufficient to mean rendered: generic
+    // body can carry a static shell while async main content is pending, and
+    // #dc-root can carry the root DC's static text while child refs are still
+    // .sc-placeholder boxes. Gate generic on readyState 'complete', and never
+    // accept stability while a dc-runtime placeholder is present.
+    const isGeneric = settleRoot === document.body;
+    const deadline = Date.now() + 15000;
+    let last = -1, stable = 0;
+    while (Date.now() < deadline) {
+      const n = weigh();
+      const ready =
+        (!isGeneric || document.readyState === 'complete') &&
+        !settleRoot.querySelector('.sc-placeholder');
+      if (n > 0 && n === last && ready) { if (++stable >= 2) break; } else { stable = 0; }
+      last = n;
+      await new Promise((r) => setTimeout(r, 250));
+    }
+  }
+  // Project support.js may predate runtime default-seeding; push via bridge.
+  if (isDc && window.__dcSetProps && window.__dcRootName) {
+    try {
+      const dpEl = document.querySelector('script[data-dc-script]');
+      const meta = JSON.parse((dpEl && dpEl.getAttribute('data-props')) || '{}');
+      const bag = {};
+      for (const k in meta)
+        if (k[0] !== '$' && meta[k] && meta[k].default !== undefined)
+          bag[k] = meta[k].default;
+      if (Object.keys(bag).length) {
+        window.__dcSetProps(window.__dcRootName(), bag);
+        await new Promise((r) => setTimeout(r, 50));
+      }
+    } catch (e) {}
+  }
+  // Reveal content gated on scroll or visibility before printing. Lazy <img>,
+  // IntersectionObserver fade-ins, and collapsed <details> don't render while
+  // off-screen, so a long page would print with them blank or closed. Open
+  // every <details>, force native-lazy images eager, and scroll the document
+  // through its full height to trip lazy-load + IO; then wait (bounded) for the
+  // newly-triggered images. Inert for deck-stage (slides aren't scroll-gated).
+  try {
+    for (const d of document.querySelectorAll('details')) d.open = true;
+    for (const img of document.querySelectorAll('img[loading="lazy"]'))
+      img.loading = 'eager';
+    const scroller = document.scrollingElement || document.documentElement;
+    const full = Math.max(scroller.scrollHeight, document.body.scrollHeight);
+    const step = window.innerHeight || 800;
+    for (let y = 0; y <= full; y += step) {
+      window.scrollTo(0, y);
+      await new Promise((r) => requestAnimationFrame(r));
+    }
+    window.scrollTo(0, 0);
+    await Promise.race([
+      Promise.all(
+        [...document.images].map((img) =>
+          img.complete
+            ? null
+            : new Promise((res) => {
+                img.addEventListener('load', res, { once: true });
+                img.addEventListener('error', res, { once: true });
+              })
+        )
+      ),
+      new Promise((r) => setTimeout(r, 4000)),
+    ]);
+  } catch (e) {}
+  try { await document.fonts.ready; } catch (e) {}
+  // Jump every animation to its end state so print() never captures a slide
+  // mid-entrance. Ordering matters: the 0s-transition style must be live
+  // BEFORE data-deck-active is set so attribute-keyed transitions don't
+  // start a (now-0s) run from the pre-active base.
+  const st = document.createElement('style');
+  st.textContent = '*,*::before,*::after{animation-delay:-99s !important;animation-duration:.001s !important;animation-iteration-count:1 !important;animation-fill-mode:both !important;animation-play-state:running !important;transition-duration:0s !important}';
+  document.head.appendChild(st);
+  for (const d of document.querySelectorAll('deck-stage')) {
+    for (const c of d.children) {
+      const t = c.tagName;
+      if (t === 'SCRIPT' || t === 'STYLE' || t === 'TEMPLATE') continue;
+      c.setAttribute('data-deck-active', '');
+    }
+  }
+  // Re-append deck-stage's @page last so no author @page can add a margin and
+  // spill each full-bleed slide onto two sheets. Backstop for old copies.
+  if (ds) {
+    let pg = document.getElementById('deck-stage-print-page');
+    if (!pg) {
+      pg = document.createElement('style');
+      pg.textContent = '@page{size:' + (+ds.getAttribute('width') || 1920) +
+        'px ' + (+ds.getAttribute('height') || 1080) + 'px;margin:0}';
+    }
+    document.body.appendChild(pg);
+  }
+  try {
+    const sweep = () => {
+      for (const a of document.getAnimations()) {
+        try { a.finish(); } catch (e) {
+          try { a.currentTime = (a.effect && a.effect.getComputedTiming().duration) || 0; a.pause(); } catch (e2) {}
+        }
+      }
+    };
+    sweep();
+    await new Promise((r) => requestAnimationFrame(r));
+    sweep();
+    await new Promise((r) => requestAnimationFrame(r));
+  } catch (e) {}
+  // Size the PDF page to the rendered design unless the file opted into
+  // standard paper via @page{size:letter|A4|…}. Decks own their own @page.
+  // Wrappers (body, …) lose padding+margin so the frame sits at (0,0); the
+  // frame itself loses only margin — its padding is INSIDE the measured
+  // rect and must stay, or content shifts and leaves a gap at bottom/right.
+  var __m = null;
+  try { __m = (() => {
+  var STAMP = true;
+  var docEl = document.documentElement;
+  var doc = { width: docEl.scrollWidth, height: docEl.scrollHeight };
+
+  var ds = document.querySelector('deck-stage');
+  if (ds) {
+    var dw = Number(ds.getAttribute('width')) || 1920;
+    var dh = Number(ds.getAttribute('height')) || 1080;
+    var n = typeof ds.length === 'number' ? ds.length : ds.children.length;
+    var idx = typeof ds.index === 'number' ? ds.index : 0;
+    var frames = [];
+    for (var i = 0; i < n; i++) frames.push({ left: 0, top: 0, width: dw, height: dh });
+    return { kind: 'deck', source: 'declared', doc: doc, frames: frames,
+      authored: frames.map(function(){return{width:true,height:true}}),
+      deck: { width: dw, height: dh, slideCount: n, index: idx },
+      signals: { paperPage: false, pxPage: false } };
+  }
+
+  // Declared kind: a doc-page tag names the kind outright, so no signal
+  // heuristics run (like the deck branch above, signals report false —
+  // they describe inferred classifications only). The tag alone is not
+  // trusted: the element must have upgraded (shadowRoot present), so a
+  // leftover tag whose script was deleted falls through to the heuristics
+  // that handle plain markup.
+  var stageSx = window.scrollX || 0, stageSy = window.scrollY || 0;
+  var dp = document.querySelector('doc-page');
+  if (dp && dp.shadowRoot) {
+    // Crop to the sheet, not the host — the desk around it is screen-only
+    // chrome that must not land in PNG exports.
+    var sheet = dp.shadowRoot.querySelector('.sheet');
+    var sr = (sheet || dp).getBoundingClientRect();
+    return { kind: 'paper-doc', source: 'declared', doc: doc,
+      frames: [{ left: sr.left + stageSx, top: sr.top + stageSy,
+        width: sr.width, height: sr.height }],
+      authored: [{ width: false, height: false }],
+      signals: { paperPage: false, pxPage: false } };
+  }
+  var paperPage = false, pxPage = false;
+  var eachRule = function (fn) {
+    for (var s = 0; s < document.styleSheets.length; s++) {
+      var rs; try { rs = document.styleSheets[s].cssRules; } catch (e) { continue; }
+      for (var r = 0; r < rs.length; r++) {
+        fn(rs[r]);
+        if (rs[r].cssRules) for (var n = 0; n < rs[r].cssRules.length; n++) fn(rs[r].cssRules[n]);
+      }
+    }
+  };
+  eachRule(function (r) {
+    if (r.type !== 6) return;
+    var m = /\bsize\s*:\s*([^;}]+)/i.exec(r.cssText || '');
+    if (!m) return;
+    if (/\b(letter|a[3-5]|legal|ledger)\b/i.test(m[1])) paperPage = true;
+    if (/\d+(?:\.\d+)?px\b/i.test(m[1])) pxPage = true;
+  });
+  var signals = { paperPage: paperPage, pxPage: pxPage };
+
+  var pxVal = function (v) {
+    var m = /^(\d+(?:\.\d+)?)px$/.exec(v || ''); return m ? +m[1] : 0;
+  };
+  var authoredPx = function (el, prop) {
+    if (pxVal(el.style[prop])) return true;
+    var attr = el.getAttribute(prop);
+    if (attr && /^\d+$/.test(attr)) return true;
+    var hit = false;
+    eachRule(function (r) {
+      if (hit || r.type !== 1 || !r.style) return;
+      try { if (el.matches(r.selectorText) && pxVal(r.style[prop])) hit = true; } catch (e) {}
+    });
+    return hit;
+  };
+
+  var el = document.body, rootPxW = false;
+  for (;;) {
+    var kids = [];
+    for (var c = 0; c < el.children.length; c++) {
+      var t = el.children[c].tagName;
+      if (t !== 'SCRIPT' && t !== 'STYLE' && t !== 'TEMPLATE') kids.push(el.children[c]);
+    }
+    if (kids.length !== 1 || !(kids[0] instanceof HTMLElement)) break;
+    if (STAMP) el.setAttribute('data-om-frame-wrap', '');
+    el = kids[0];
+    rootPxW = authoredPx(el, 'width');
+    if (rootPxW) break;
+  }
+  if (!rootPxW) rootPxW = authoredPx(el, 'width');
+
+  // @page{size:letter} alone is a flowing doc; with a px-width root it's a
+  // fixed sheet pretending to be paper — fall through and size to render.
+  if (paperPage && !rootPxW) {
+    return { kind: 'paper-doc', source: 'inferred', doc: doc, signals: signals,
+      frames: [{ left: 0, top: 0, width: doc.width, height: doc.height }],
+      authored: [{ width: false, height: false }] };
+  }
+
+  var sx = window.scrollX || 0, sy = window.scrollY || 0;
+  var rectOf = function (e) {
+    var r = e.getBoundingClientRect();
+    var oy; try { oy = getComputedStyle(e).overflowY; } catch (err) {}
+    var h = oy === 'visible' ? Math.max(r.height, e.scrollHeight || 0) : r.height;
+    return { left: r.left + sx, top: r.top + sy, width: r.width, height: h };
+  };
+
+  // Multi-frame: ≥2 visible non-fixed children, each with authored px width
+  // AND height, all within ±2px of each other. Off unless the page opts in
+  // via data-om-multi-frame on the stop element — guards against card grids
+  // and pricing tables that match the geometry but aren't separate canvases.
+  if (el.hasAttribute('data-om-multi-frame')) {
+    var cands = [];
+    for (var k = 0; k < el.children.length; k++) {
+      var ch = el.children[k];
+      var cs; try { cs = getComputedStyle(ch); } catch (e) { continue; }
+      if (cs.display === 'none' || cs.visibility === 'hidden' || cs.position === 'fixed') continue;
+      var rc = rectOf(ch);
+      if (rc.width < 2 || rc.height < 2) continue;
+      if (!authoredPx(ch, 'width') || !authoredPx(ch, 'height')) continue;
+      cands.push(rc);
+    }
+    if (cands.length >= 2) {
+      var w0 = cands[0].width, h0 = cands[0].height, ok = true;
+      for (var q = 1; q < cands.length; q++)
+        if (Math.abs(cands[q].width - w0) > 2 || Math.abs(cands[q].height - h0) > 2) ok = false;
+      if (ok) return { kind: 'multi-frame', source: 'inferred', doc: doc, signals: signals,
+        frames: cands, authored: cands.map(function(){return{width:true,height:true}}) };
+    }
+  }
+
+  if (STAMP) el.setAttribute('data-om-frame', '');
+  return { kind: 'single-canvas', source: 'inferred', doc: doc, signals: signals,
+    frames: [rectOf(el)],
+    authored: [{ width: rootPxW, height: authoredPx(el, 'height') }] };
+})(); } catch (e) {}
+  var frame = null;
+  if (__m && __m.kind === 'single-canvas') {
+    var f = __m.frames && __m.frames[0];
+    if (f && f.width >= 200 && f.height >= 200) {
+      frame = f;
+      var fst = document.createElement('style');
+      fst.textContent = '@media print{@page{size:' + Math.ceil(f.width) + 'px ' +
+        Math.ceil(f.height) + 'px;margin:0}' +
+        'html,body,[data-om-frame-wrap]{padding:0!important;margin:0!important;background:none!important}' +
+        '[data-om-frame]{margin:0!important}}';
+      document.body.appendChild(fst);
+    }
+  }
+  // Relax break-inside on oversized elements. An element taller than a
+  // printable page can't honor break-inside: avoid — browsers either overflow
+  // it or push it whole to the next page, leaving a blank gap, then break it
+  // anyway at an arbitrary point. After the final layout (content revealed,
+  // animations jumped), find elements taller than a page that still compute
+  // break-inside: avoid and reset them to auto, so the browser breaks them at
+  // their children's boundaries instead (children keep their own avoid). PAGE_PX
+  // is a conservative portrait estimate at 96 CSS px/in — Letter/A4 usable
+  // height minus our 0.5in margins — so only clearly-oversized elements are
+  // touched and under-page elements still stay whole. Skipped for decks (slides
+  // are sized to the page) and for fixed-size canvases (frame set, or an author
+  // px-based @page) — runs as before for flowing docs on letter/A4.
+  try {
+    if (!ds && !frame && !(__m && __m.signals && __m.signals.pxPage)) {
+      const PAGE_PX = 1024;
+      // Our print defaults add a real @page margin only when the source has
+      // no @page of its own; computed style can't tell us (it reports screen
+      // media), so read the injected rule directly.
+      const defaults = document.querySelector('style[data-omelette-print-defaults]');
+      const pageInset = /@page\s*\{[^}]*margin/.test(defaults ? defaults.textContent || '' : '');
+      const SEL = 'section,article,figure,table,pre,blockquote,[class~="card" i],[class~="page" i],[class~="sheet" i]';
+      for (const el of document.body.querySelectorAll(SEL)) {
+        if (el instanceof HTMLElement && el.offsetHeight > PAGE_PX) {
+          el.setAttribute('data-om-oversized', '');
+          // Fake-paged docs simulate sheets with over-tall break-after:page
+          // boxes; honoring the break spills half-blank pages and ends a
+          // colored box mid-sheet. Flow them, and (only when we own the page
+          // inset) drop the redundant padding/background via the rule below.
+          const cs = getComputedStyle(el);
+          if (cs.breakAfter === 'page' || cs.pageBreakAfter === 'always') {
+            el.setAttribute('data-om-fakepage', '');
+          }
+        }
+      }
+      const ost = document.createElement('style');
+      ost.textContent = '@media print{' +
+        '[data-om-oversized]{break-inside:auto !important;page-break-inside:auto !important}' +
+        '[data-om-fakepage]{break-after:auto !important;page-break-after:auto !important}' +
+        (pageInset ? '[data-om-fakepage]{padding:0 !important;background:none !important}' : '') +
+        '}';
+      document.head.appendChild(ost);
+    }
+  } catch (e) {}
+  // macOS Preview renders Skia-PDF Luminosity soft-masks as opaque grey boxes;
+  // swap the CSS that triggers them for Preview-safe forms.
+  try {
+    for (const el of document.body.querySelectorAll('*')) {
+      const cs = getComputedStyle(el);
+
+      if (cs.boxShadow !== 'none' && cs.filter === 'none') {
+        const outs = [], kept = [];
+        for (const s of cs.boxShadow.split(/,(?![^(]*[)])/)) {
+          const t = s.trim();
+          const m = t.match(/^(rgba?[(][^)]+[)]) (-?[0-9.]+px) (-?[0-9.]+px) ([0-9.]+px) -?[0-9.]+px$/);
+          if (m && parseFloat(m[4]) > 0) outs.push('drop-shadow(' + m[2] + ' ' + m[3] + ' ' + m[4] + ' ' + m[1] + ')');
+          else kept.push(t);
+        }
+        if (outs.length) {
+          el.style.setProperty('filter', outs.join(' '), 'important');
+          el.style.setProperty('box-shadow', kept.join(', ') || 'none', 'important');
+        }
+      }
+
+      const mask = cs.maskImage && cs.maskImage !== 'none' ? cs.maskImage : cs.webkitMaskImage;
+      if (mask && mask !== 'none' && cs.filter === 'none') el.style.setProperty('filter', 'opacity(1)', 'important');
+    }
+  } catch (e) {}
+  setTimeout(() => { try { window.print(); } catch (e) {} }, 200);
+})();
+</script>
+</body>
+</html>
