@@ -1,6 +1,5 @@
 import { Fragment } from "react";
 import { colors, fonts, layout } from "../styles/tokens";
-import ImagePlaceholder from "./ImagePlaceholder";
 
 const statusPills = [
   { dotColor: colors.purple, delay: "0s", label: "STANDARDIZE", tag: "v4.0 PUBLISHED", tagColor: colors.purple, tagBg: "rgba(155,127,240,.12)" },
@@ -42,7 +41,7 @@ export default function Seam() {
           loop takes, depending on what the audit finds.
         </p>
 
-        <div style={{ background: colors.bgDarkCard, overflow: "hidden" }}>
+        <div style={{ background: colors.bgDarkCard2, overflow: "hidden" }}>
           <div
             style={{
               display: "flex",
@@ -78,9 +77,10 @@ export default function Seam() {
           </div>
 
           <div style={{ padding: 20, borderBottom: "1px solid #1A2030" }}>
-            <ImagePlaceholder
-              caption="Drop cascade screen recording · 16:9 loop"
-              style={{ width: "100%", aspectRatio: "16/9", height: "auto" }}
+            <img
+              src="/seam-cascade-recording.png"
+              alt="Standards cascade event trace"
+              style={{ display: "block", width: "100%", aspectRatio: "16/9", height: "auto", objectFit: "cover", objectPosition: "left top" }}
             />
           </div>
 

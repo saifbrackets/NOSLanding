@@ -115,7 +115,6 @@ export default function GettingLive() {
                 fontWeight: 700,
                 letterSpacing: ".08em",
                 color: colors.textFaint,
-                marginBottom: 14,
                 height: 42,
                 padding: "14px 20px",
                 backgroundColor: "#FFFFFF",

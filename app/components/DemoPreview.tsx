@@ -61,7 +61,7 @@ export default function DemoPreview() {
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
           {steps.map((s) => (
-            <div key={s.n} style={{ background: colors.bgDarkCard, overflow: "hidden" }}>
+            <div key={s.n} style={{ background: colors.bgDarkCard2, overflow: "hidden" }}>
               <div style={{ padding: 18 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 11, marginBottom: 10 }}>
                   <div style={{ width: 24, height: 24, background: colors.bgDarkest, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: fonts.mono, fontSize: 10, fontWeight: 700, color: colors.textGrayOnDark, flexShrink: 0 }}>

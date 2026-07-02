@@ -1,11 +1,10 @@
 import { colors, fonts, layout } from "../styles/tokens";
-import ImagePlaceholder from "./ImagePlaceholder";
 
 const stages = [
-  { num: "01", label: "PLANNING", color: colors.textMonoFaint, labelColor: colors.textLightBlue },
-  { num: "02", label: "PROJECTS", labelColor: colors.amber },
-  { num: "03", label: "STANDARDS", labelColor: colors.purple },
-  { num: "04", label: "AUDITS", labelColor: colors.green },
+  { num: "01", label: "PLANNING" },
+  { num: "02", label: "PROJECTS" },
+  { num: "03", label: "STANDARDS" },
+  { num: "04", label: "AUDITS" },
 ];
 
 export default function Hero() {
@@ -18,7 +17,7 @@ export default function Hero() {
         background:
           "radial-gradient(120% 90% at 72% -10%, rgba(45,91,255,.10) 0%, transparent 55%), #0A0E17",
         backgroundImage:
-          "linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px)",
+          "linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px)",
         backgroundSize: "auto, 60px 60px, 60px 60px",
       }}
     >
@@ -124,9 +123,17 @@ export default function Hero() {
           >
             EXECUTIVE DASHBOARD · OEM REGIONAL DIRECTOR
           </div>
-          <ImagePlaceholder
-            caption="Drop dashboard screenshot · 16:10 dark UI"
-            style={{ width: "100%", height: 400 }}
+          <img
+            src="/hero-dashboard.gif"
+            alt="NOS network dashboard"
+            style={{
+              display: "block",
+              width: "100%",
+              height: 400,
+              objectFit: "cover",
+              objectPosition: "left top",
+              border: `1px solid ${colors.borderDark2}`,
+            }}
           />
         </div>
       </div>
@@ -154,7 +161,7 @@ export default function Hero() {
                   flex: 1,
                 }}
               >
-                <span style={{ fontFamily: fonts.mono, fontSize: 11, fontWeight: 600, color: colors.textMonoFaint }}>
+                <span style={{ fontFamily: fonts.mono, fontSize: 11, fontWeight: 600, color: colors.textGrayOnDark }}>
                   {stage.num}
                 </span>
                 <span
@@ -163,20 +170,20 @@ export default function Hero() {
                     fontSize: 12,
                     fontWeight: 700,
                     letterSpacing: ".08em",
-                    color: stage.labelColor,
+                    color: colors.white,
                   }}
                 >
                   {stage.label}
                 </span>
               </div>
               {i < stages.length - 1 && (
-                <div style={{ display: "flex", alignItems: "center", padding: "0 18px", color: colors.textMonoFaint, fontSize: 14 }}>
+                <div style={{ display: "flex", alignItems: "center", padding: "0 18px", color: colors.white, fontSize: 14 }}>
                   →
                 </div>
               )}
             </div>
           ))}
-          <div style={{ display: "flex", alignItems: "center", padding: "0 0 0 18px", color: colors.textHeadingAccentBlue, fontSize: 16 }}>
+          <div style={{ display: "flex", alignItems: "center", padding: "0 0 0 18px", color: colors.white, fontSize: 16 }}>
             ↻
           </div>
         </div>

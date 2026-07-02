@@ -2,7 +2,7 @@ import { colors, fonts, layout } from "../styles/tokens";
 
 const personas = [
   {
-    initials: "MA",
+    avatar: "https://i.pravatar.cc/72?img=12",
     name: "OEM Regional Director",
     org: "Apex MENA · OEM",
     orgColor: colors.textLightBlue,
@@ -15,7 +15,7 @@ const personas = [
       "NOS gives you one surface: network state, pending approvals, and the signed record of every gate — without opening a second tool.",
   },
   {
-    initials: "FK",
+    avatar: "https://i.pravatar.cc/72?img=33",
     name: "Importer Principal",
     org: "Northern Star Motors",
     orgColor: colors.amber,
@@ -28,7 +28,7 @@ const personas = [
       "NOS scopes everything to your market: your retailers, your projects, your compliance gap — with actions, not just reports.",
   },
   {
-    initials: "AI",
+    avatar: "https://i.pravatar.cc/72?img=47",
     name: "Importer Compliance Lead",
     org: "Pearl Motor Group",
     orgColor: colors.green,
@@ -76,7 +76,7 @@ export default function WhoItsFor() {
         </p>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 16 }}>
           {personas.map((p) => (
-            <div key={p.name} style={{ background: colors.bgDarkCard, padding: 28 }}>
+            <div key={p.name} style={{ background: colors.bgDarkCard2, padding: 28 }}>
               <div
                 style={{
                   display: "flex",
@@ -87,23 +87,19 @@ export default function WhoItsFor() {
                   borderBottom: "1px solid #1A2030",
                 }}
               >
-                <div
+                <img
+                  src={p.avatar}
+                  alt={p.name}
+                  width={36}
+                  height={36}
                   style={{
                     width: 36,
                     height: 36,
-                    background: colors.bgDarkCard2,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    fontFamily: fonts.mono,
-                    fontSize: 12,
-                    fontWeight: 700,
-                    color: colors.textGrayOnDark,
+                    borderRadius: "50%",
+                    objectFit: "cover",
                     flexShrink: 0,
                   }}
-                >
-                  {p.initials}
-                </div>
+                />
                 <div style={{ flex: 1 }}>
                   <div style={{ fontSize: 14, fontWeight: 600, color: colors.white, lineHeight: 1.3 }}>
                     {p.name}
@@ -132,7 +128,7 @@ export default function WhoItsFor() {
                   lineHeight: 1.6,
                   color: "#D4DEEC",
                   padding: "13px 15px",
-                  background: colors.bgDarkCard2,
+                  background: colors.bgDarkCard,
                   borderLeft: `2px solid ${p.calloutBorder}`,
                 }}
               >

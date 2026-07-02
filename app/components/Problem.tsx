@@ -76,7 +76,7 @@ export default function Problem() {
 
         <div
           style={{
-            background: colors.borderLight,
+            background: colors.red,
             display: "grid",
             gridTemplateColumns: "repeat(4,1fr)",
             gap: 1,
@@ -85,7 +85,7 @@ export default function Problem() {
           }}
         >
           {tools.map((t) => (
-            <div key={t.step} style={{ background: "#fff", padding: 28 }}>
+            <div key={t.step} style={{ background: "#fff", padding: 28, display: "flex", flexDirection: "column" }}>
               <div
                 style={{
                   fontFamily: fonts.mono,
@@ -109,6 +109,7 @@ export default function Problem() {
                   marginBottom: 16,
                   paddingBottom: 16,
                   borderBottom: `1px solid ${colors.borderLight2}`,
+                  height: 62,
                 }}
               >
                 {t.desc}

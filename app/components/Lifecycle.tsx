@@ -1,5 +1,4 @@
 import { colors, fonts, layout } from "../styles/tokens";
-import ImagePlaceholder from "./ImagePlaceholder";
 import { BuildingIcon } from "./icons";
 
 const modules = [
@@ -16,7 +15,7 @@ const modules = [
       "Whitespace heat score (0–100) per cell",
       "OEM + importer co-sign before anything moves",
     ],
-    placeholder: "Network map screenshot",
+    image: "/lifecycle-network-planning.png",
   },
   {
     id: "lc-projects",
@@ -31,7 +30,7 @@ const modules = [
       "AI design-pack pre-review against live standards",
       "Two-party signed gate to release construction",
     ],
-    placeholder: "Project stage tracker",
+    image: "/lifecycle-project-stage-tracker.png",
   },
   {
     id: "lc-standards",
@@ -46,7 +45,7 @@ const modules = [
       "Network-wide cascade on publish (90 seconds)",
       "All audits pick up new criteria automatically",
     ],
-    placeholder: "Standards cascade",
+    image: "/lifecycle-standards-compliance.png",
   },
   {
     id: "lc-audits",
@@ -61,7 +60,7 @@ const modules = [
       "Self-audit triage with AI pre-screening",
       "Capital findings escalate straight to a project",
     ],
-    placeholder: "Compliance heatmap",
+    image: "/lifecycle-compliance-heatmap.png",
   },
 ];
 
@@ -125,10 +124,17 @@ export default function Lifecycle() {
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
           {modules.map((m) => (
             <div key={m.id} style={{ overflow: "hidden", background: "#fff", outline: "1px solid #E4E6EB" }}>
-              <ImagePlaceholder
-                dark={false}
-                caption={m.placeholder}
-                style={{ width: "100%", height: 280, borderBottom: "1px solid #E4E6EB" }}
+              <img
+                src={m.image}
+                alt={m.title}
+                style={{
+                  display: "block",
+                  width: "100%",
+                  height: 280,
+                  objectFit: "cover",
+                  objectPosition: "left top",
+                  borderBottom: "1px solid #E4E6EB",
+                }}
               />
               <div style={{ padding: 22 }}>
                 <div

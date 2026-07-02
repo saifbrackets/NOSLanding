@@ -2,8 +2,18 @@ import { colors, fonts, layout } from "../styles/tokens";
 
 export default function Cta() {
   return (
-    <section id="cta" style={{ background: colors.blue }}>
-      <div style={{ maxWidth: layout.maxWidth, margin: "0 auto", padding: "108px 48px", textAlign: "center" }}>
+    <section
+      id="cta"
+      style={{
+        position: "relative",
+        overflow: "hidden",
+        background: colors.blue,
+        backgroundImage:
+          "linear-gradient(rgba(255,255,255,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.075) 1px,transparent 1px)",
+        backgroundSize: "40px 40px, 40px 40px",
+      }}
+    >
+      <div style={{ maxWidth: layout.maxWidth, margin: "0 auto", padding: "108px 48px", textAlign: "left" }}>
         <div
           style={{
             display: "inline-flex",
@@ -23,7 +33,7 @@ export default function Cta() {
         <h2 style={{ fontSize: 64, lineHeight: 1.04, letterSpacing: "-.04em", fontWeight: 600, color: colors.white, margin: "0 0 20px" }}>
           Book a demo
         </h2>
-        <p style={{ fontSize: 17, lineHeight: 1.6, color: "rgba(255,255,255,.85)", maxWidth: 520, margin: "0 auto 38px" }}>
+        <p style={{ fontSize: 17, lineHeight: 1.6, color: "rgba(255,255,255,.85)", maxWidth: 520, margin: "0 0 38px" }}>
           22 minutes. A live regional network end to end: standards, audit, project, plan — with
           real AI firing at every stage. No prep needed.
         </p>

@@ -84,7 +84,7 @@ export default function Governance() {
             </p>
           </div>
           <div style={{ background: colors.bgDarkCard, overflow: "hidden" }}>
-            <div style={{ padding: "14px 20px", borderBottom: "1px solid #1A2030", fontFamily: fonts.mono, fontSize: 10, fontWeight: 600, letterSpacing: ".08em", color: colors.textGrayOnDark }}>
+            <div style={{ padding: "14px 20px", borderBottom: "1px solid #1A2030", fontFamily: fonts.mono, fontSize: 10, fontWeight: 600, letterSpacing: ".08em", color: colors.white }}>
               SIGNING CHAIN · APEX MENA NETWORK
             </div>
             {rows.map((r, i) => (
@@ -98,7 +98,7 @@ export default function Governance() {
                   borderBottom: i < rows.length - 1 ? `1px solid ${colors.borderDark}` : undefined,
                 }}
               >
-                <div style={{ fontFamily: fonts.mono, fontSize: 10, fontWeight: 600, color: colors.textMonoMid, width: 118, flexShrink: 0 }}>
+                <div style={{ fontFamily: fonts.mono, fontSize: 10, fontWeight: 600, color: colors.white, width: 118, flexShrink: 0 }}>
                   {r.stage}
                 </div>
                 <div style={{ display: "flex", gap: 6, flex: 1, flexWrap: "wrap" }}>

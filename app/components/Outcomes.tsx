@@ -35,7 +35,7 @@ export default function Outcomes() {
             <div style={{ fontFamily: fonts.mono, fontSize: 34, fontWeight: 600, letterSpacing: "-.03em", color: s.valueColor, lineHeight: 1, marginBottom: 12 }}>
               {s.value}
             </div>
-            <div style={{ fontSize: 13, color: "#C3CEDF", lineHeight: 1.45, marginBottom: 6 }}>{s.label}</div>
+            <div style={{ fontSize: 13, color: colors.white, lineHeight: 1.45, marginBottom: 6 }}>{s.label}</div>
             <div style={{ fontFamily: fonts.mono, fontSize: 10, color: colors.textMonoMid }}>{s.sub}</div>
           </div>
         ))}

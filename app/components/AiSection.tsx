@@ -1,5 +1,4 @@
 import { colors, fonts, layout } from "../styles/tokens";
-import ImagePlaceholder from "./ImagePlaceholder";
 
 const cards = [
   {
@@ -11,7 +10,7 @@ const cards = [
     desc: "Before a reviewer opens a design pack, AI checks it against the live standards version — flagging gaps and non-conformances by category.",
     returnsTo: "RETURNS TO REVIEWER",
     returns: "Gap list by category · Conformance score · Ready / Resubmit verdict",
-    placeholder: "Gap-list populating · GIF",
+    image: "/ai-gap-list.gif",
   },
   {
     id: "ai-2",
@@ -22,7 +21,7 @@ const cards = [
     desc: "AI processes a batch of self-audit submissions in seconds: clearing straightforward passes, flagging borderline items for human review.",
     returnsTo: "RETURNS TO COMPLIANCE LEAD",
     returns: "Per-item verdict · Rationale for each flag · Recommended decision",
-    placeholder: "Triage queue resolving · GIF",
+    image: "/ai-self-audit-queue.gif",
   },
   {
     id: "ai-3",
@@ -33,7 +32,7 @@ const cards = [
     desc: "AI compares this visit's photos to the previous audit's, surfacing changes a reviewer might miss across hundreds of images.",
     returnsTo: "RETURNS TO AUDITOR",
     returns: "Diff summary by criterion · New failures since last visit · Improvements confirmed",
-    placeholder: "Photo diff overlay · GIF",
+    image: "/ai-photo-diff.png",
   },
   {
     id: "ai-4",
@@ -44,7 +43,7 @@ const cards = [
     desc: "AI parses the PDF, extracts criteria into structured data, and flags ambiguities for human confirmation before cascade.",
     returnsTo: "RETURNS TO OEM STANDARDS LEAD",
     returns: "Extracted criteria list · Delta vs. prior version · Ambiguities requiring human call",
-    placeholder: "PDF parsing to criteria · GIF",
+    image: "/ai-pdf-parsing.gif",
   },
 ];
 
@@ -83,10 +82,10 @@ export default function AiSection() {
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
           {cards.map((c) => (
             <div key={c.id} style={{ overflow: "hidden", background: "#fff" }}>
-              <ImagePlaceholder
-                dark={false}
-                caption={c.placeholder}
-                style={{ width: "100%", aspectRatio: "16/9", height: "auto", borderBottom: "1px solid #E4E6EB" }}
+              <img
+                src={c.image}
+                alt={c.title}
+                style={{ display: "block", width: "100%", aspectRatio: "16/9", height: "auto", objectFit: "cover", objectPosition: "left top", borderBottom: "1px solid #E4E6EB" }}
               />
               <div style={{ padding: 24 }}>
                 <span
